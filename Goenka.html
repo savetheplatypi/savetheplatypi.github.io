@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Goenka Vipassana — A Reference Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  /* ── THEME VARIABLES ── */
+    :root[data-theme="dark"] {
+    --bg: #0e1117;
+    --bg-card: #161b27;
+    --bg-card-alt: #1b2130;
+    --border: #2a3245;
+    --text-primary: #e8edf5;
+    --text-body: #b4bdd0;
+    --text-muted: #6a7590;
+    --nav-bg: #111622;
+    --nav-border: #1f2940;
+    --toggle-bg: #1b2a3a;
+    --accent: #6dbf8b;
+    --accent-soft: #2f5e44;
+    --accent-glow: rgba(109,191,139,0.12);
+    --tag-bg: #17301f;
+    --tag-text: #6dbf8b;
+    --section-head: #9adbb1;
+    --quote-bg: #121f19;
+    --eq-bg: #12251b;
+    --eq-border: #2f6a47;
+  }
+    :root[data-theme="light"] {
+    --bg: #f5f7fb;
+    --bg-card: #ffffff;
+    --bg-card-alt: #f0f4fa;
+    --border: #d4dce8;
+    --text-primary: #1a2232;
+    --text-body: #3c4a60;
+    --text-muted: #8a96aa;
+    --nav-bg: #eef2f8;
+    --nav-border: #d0d9e8;
+    --toggle-bg: #dde8f0;
+    --accent: #2e7d4f;
+    --accent-soft: #c3e6d0;
+    --accent-glow: rgba(46,125,79,0.08);
+    --tag-bg: #dff2e6;
+    --tag-text: #2e7d4f;
+    --section-head: #1f6a40;
+    --quote-bg: #e8f5ed;
+    --eq-bg: #dff2e6;
+    --eq-border: #8fcaa6;
+  }
+
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 400;
+    background: var(--bg);
+    color: var(--text-body);
+    line-height: 1.75;
+    transition: background .3s, color .3s;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  nav.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--nav-bg);
+    border-right: 1px solid var(--nav-border);
+    padding: 2rem 0 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    transition: background .3s, border-color .3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 0 1.4rem 1.5rem;
+    border-bottom: 1px solid var(--nav-border);
+    margin-bottom: .75rem;
+    line-height: 1.3;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: .45rem 1.4rem;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  nav.sidebar a:hover,
+  nav.sidebar a.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: var(--accent-glow);
+  }
+  .nav-group-label {
+    padding: .9rem 1.4rem .25rem;
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .12em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    opacity: .7;
+  }
+
+  /* ── MAIN ── */
+  main {
+    padding: 3rem 3.5rem 6rem;
+    max-width: 860px;
+  }
+
+  /* ── THEME TOGGLE ── */
+  #theme-toggle {
+    position: fixed;
+    top: 1.2rem;
+    right: 1.4rem;
+    background: var(--toggle-bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 2.4rem;
+    height: 2.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    z-index: 999;
+    transition: background .3s, border-color .3s, transform .2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  }
+  #theme-toggle:hover { transform: scale(1.12); }
+
+  /* ── HERO ── */
+  .hero {
+    margin-bottom: 3.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .9rem;
+    opacity: .85;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: .95rem;
+    color: var(--text-muted);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .08em;
+    color: var(--tag-text);
+    background: var(--tag-bg);
+    border: 1px solid var(--accent-soft);
+    border-radius: 3px;
+    padding: .2rem .6rem;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION ── */
+  section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 1.5rem;
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .5rem;
+    opacity: .8;
+  }
+  section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--section-head);
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+  section p {
+    font-size: .95rem;
+    color: var(--text-body);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  section p:last-child { margin-bottom: 0; }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--accent);
+    background: var(--quote-bg);
+    padding: 1rem 1.4rem;
+    margin: 1.5rem 0;
+    border-radius: 0 6px 6px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    line-height: 1.55;
+  }
+  .pull-quote cite {
+    display: block;
+    margin-top: .5rem;
+    font-family: 'DM Mono', monospace;
+    font-style: normal;
+    font-size: .68rem;
+    letter-spacing: .1em;
+    color: var(--text-muted);
+  }
+
+  /* ── EQUATION BOX ── */
+  .equation-box {
+    background: var(--eq-bg);
+    border: 1px solid var(--eq-border);
+    border-radius: 8px;
+    padding: 1.4rem 1.8rem;
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+  .equation-box .eq-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    letter-spacing: .05em;
+    margin-bottom: .4rem;
+  }
+  .equation-box .eq-note {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* ── THREE PILLARS GRID ── */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .pillar-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    transition: border-color .2s, background .2s;
+  }
+  .pillar-card:hover { border-color: var(--accent); background: var(--accent-glow); }
+  .pillar-icon {
+    font-size: 1.6rem;
+    margin-bottom: .5rem;
+    display: block;
+  }
+  .pillar-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: .3rem;
+  }
+  .pillar-desc {
+    font-size: .78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── ACCORDION ── */
+  .accordion { display: flex; flex-direction: column; gap: .6rem; }
+  .acc-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .acc-item:hover { border-color: var(--accent-soft); }
+  .acc-item.open { border-color: var(--accent); }
+  .acc-header {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: .95rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 1rem;
+    text-align: left;
+  }
+  .acc-title-wrap { display: flex; align-items: center; gap: .85rem; flex: 1; min-width: 0; }
+  .acc-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .08em;
+    color: var(--tag-text);
+    background: var(--tag-bg);
+    border: 1px solid var(--accent-soft);
+    border-radius: 3px;
+    padding: .15rem .5rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .acc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+  .acc-chevron {
+    color: var(--text-muted);
+    font-size: .85rem;
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); color: var(--accent); }
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s cubic-bezier(.4,0,.2,1);
+  }
+  .acc-body-inner {
+    padding: 0 1.2rem 1.1rem;
+    font-size: .9rem;
+    color: var(--text-body);
+    line-height: 1.78;
+    border-top: 1px solid var(--border);
+    padding-top: .9rem;
+  }
+  .acc-body-inner p { margin-bottom: .7rem; }
+  .acc-body-inner p:last-child { margin-bottom: 0; }
+  .acc-body-inner strong { color: var(--text-primary); font-weight: 600; }
+  .acc-body-inner em { color: var(--accent); font-style: italic; }
+  .acc-body-inner ul { margin: .5rem 0 .5rem 1.1rem; }
+  .acc-body-inner li { margin-bottom: .3rem; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  /* ── REFERENCES ── */
+  .ref-grid { display: flex; flex-direction: column; gap: .9rem; margin-top: 1.2rem; }
+  .ref-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.3rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+  .ref-card:hover { border-color: var(--accent); background: var(--accent-glow); }
+  .ref-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: .1rem;
+  }
+  .ref-info {}
+  .ref-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: .2rem;
+  }
+  .ref-meta {
+    font-size: .78rem;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .04em;
+    margin-bottom: .35rem;
+  }
+  .ref-desc {
+    font-size: .83rem;
+    color: var(--text-body);
+    line-height: 1.55;
+  }
+
+  /* ── FONT SIZE CONTROLS ── */
+  .font-controls {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    z-index: 999;
+  }
+  .font-btn {
+    background: var(--toggle-bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: .85rem;
+    color: var(--text-body);
+    transition: background .2s, transform .15s;
+    font-family: 'DM Mono', monospace;
+    font-weight: 400;
+  }
+  .font-btn:hover { transform: scale(1.1); color: var(--accent); border-color: var(--accent); }
+
+  .ref-card.static { cursor: default; }
+  .ref-card.static:hover { border-color: var(--border); background: var(--bg-card); }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+  /* ── FADE IN ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero { animation: fadeUp .6s ease both; }
+  section { animation: fadeUp .5s ease both; }
+  section:nth-child(2) { animation-delay: .05s; }
+  section:nth-child(3) { animation-delay: .1s; }
+  section:nth-child(4) { animation-delay: .15s; }
+  section:nth-child(5) { animation-delay: .2s; }
+  section:nth-child(6) { animation-delay: .25s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--nav-border); padding: 1.2rem 0; flex-direction: row; flex-wrap: wrap; overflow-x: auto; }
+    .nav-logo { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .nav-group-label { display: none; }
+    main { padding: 2rem 1.4rem 5rem; }
+    .pillars-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<button id="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">💡</button>
+<div class="font-controls"><button class="font-btn" id="font-up" title="Increase text size">A+</button><button class="font-btn" id="font-down" title="Decrease text size">A−</button></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar"><div class="nav-logo">Goenka<br>Vipassana</div>
+<div class="nav-group-label">The Teacher</div><a href="#goenka">About Goenka</a><a href="#lineage">Lineage</a>
+<div class="nav-group-label">The Method</div><a href="#technique">The Technique</a><a href="#pillars">Three Trainings</a><a href="#course">The 10-Day Course</a>
+<div class="nav-group-label">Core Concepts</div><a href="#concepts">Key Ideas</a>
+<div class="nav-group-label">Depth</div><a href="#cautions">Cautions</a><a href="#references">References</a></nav>
+<main>
+<div class="hero"><div class="hero-eyebrow">A Reference Guide</div><h1>Goenka<br><em>Vipassana</em></h1>
+<p class="hero-sub">S. N. Goenka’s non-sectarian presentation of Vipassana: observing bodily sensation with equanimity to see impermanence directly.</p>
+<div class="hero-tags"><span class="tag">Vipassana</span><span class="tag">Insight</span><span class="tag">Body Scanning</span><span class="tag">Equanimity</span><span class="tag">Noble Silence</span><span class="tag">10-Day Course</span><span class="tag">Donation-Based</span></div></div>
+
+<section id="goenka"><div class="section-label">// The Teacher</div><h2>About S. N. Goenka</h2>
+<p>Satya Narayan Goenka (1924–2013) was born in Mandalay, Burma, into an Indian family and became a successful businessman. Chronic migraines that no treatment relieved led him to a ten-day course with the Burmese teacher Sayagyi U Ba Khin in 1955. He went on to train under U Ba Khin for about fourteen years.</p>
+<p>In 1969 he moved to India and began teaching, and in 1976 the first major centre, Dhamma Giri, opened at Igatpuri. Over the following decades the courses spread to centres on every inhabited continent. Goenka presented the technique as universal rather than religious, taught through recorded evening discourses and chanting, and always offered courses without charge.</p>
+<div class="pull-quote">The aim is not to believe, but to experience directly and let that experience change how you react.<cite>— the spirit of Goenka’s teaching (paraphrased)</cite></div></section>
+
+<section id="lineage"><div class="section-label">// Transmission</div><h2>The Lineage</h2>
+<p>Goenka presents his line as an unbroken chain preserved in Burma: <strong>Ledi Sayadaw</strong> (1846–1923), a scholar-monk who taught meditation to laypeople, then <strong>Saya Thetgyi</strong>, then <strong>Sayagyi U Ba Khin</strong>, a lay teacher and civil servant, and then Goenka. The practice is rooted in the Theravada Satipatthana tradition, but the courses omit ritual and doctrinal debate.</p></section>
+<hr class="divider" />
+
+<section id="technique"><div class="section-label">// The Method</div><h2>The Technique</h2>
+<p>Vipassana (“seeing things as they really are”) works with the body. The meditator moves attention systematically through the whole body, observing sensations of any kind, pleasant, unpleasant, or neutral, <em>without reacting</em>. The underlying idea is that craving and aversion toward sensation drive suffering, so training equanimity at this level changes the habit at its root.</p>
+<p>Goenka emphasized that the practice is observation of reality as it is, not imagination, visualization, or analysis.</p></section>
+
+<section id="pillars"><div class="section-label">// The Three Trainings</div><h2>Sila, Samadhi, Panna</h2>
+<div class="pillars-grid">
+<div class="pillar-card"><span class="pillar-icon">🌿</span><div class="pillar-name">Sila</div><div class="pillar-desc">Moral conduct, supported by five precepts, so the mind is not agitated by harmful action.</div></div>
+<div class="pillar-card"><span class="pillar-icon">🌊</span><div class="pillar-name">Samadhi</div><div class="pillar-desc">Concentration, developed first through awareness of the natural breath.</div></div>
+<div class="pillar-card"><span class="pillar-icon">☀️</span><div class="pillar-name">Panna</div><div class="pillar-desc">Wisdom, the direct experience of impermanence, suffering, and non-self.</div></div></div>
+<div class="equation-box"><div class="eq-line">Sensation → Awareness + Equanimity → No New Reaction</div><div class="eq-note">The core loop of the practice</div></div></section>
+<hr class="divider" />
+
+<section id="course"><div class="section-label">// Structure</div><h2>The 10-Day Course</h2>
+<p>The course is residential, with Noble Silence, a fixed daily schedule of many hours of meditation, and recorded instruction from Goenka. Costs are covered by donations from past students.</p>
+<div class="accordion"><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Days 1–3</span><span class="acc-title">Anapana</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Attention rests on the natural breath at the nostrils and upper lip, with no control of the breath. The aim is to sharpen the mind enough for the next stage.</p></div></div></div><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Day 4</span><span class="acc-title">Vipassana Introduced</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Students learn to move attention through the body and observe sensations with equanimity. Over the following days sittings of “strong determination,” of about an hour without moving, are encouraged.</p></div></div></div><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Day 10</span><span class="acc-title">Metta</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Silence is lifted and the course closes with loving-kindness (<em>metta</em>), sharing the benefit of the practice with all beings.</p></div></div></div><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Precepts</span><span class="acc-title">Five Precepts</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Students agree to refrain from killing, stealing, sexual activity, lying, and intoxicants for the duration of the course.</p></div></div></div></div></section>
+
+<section id="concepts"><div class="section-label">// Core Concepts</div><h2>Key Ideas</h2>
+<div class="accordion"><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Anicca</span><span class="acc-title">Impermanence</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Sensations are observed arising and passing. Seeing this directly, not as a belief, is the heart of the practice.</p></div></div></div><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Sankhara</span><span class="acc-title">Habitual Reaction</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Mental reactions, especially craving and aversion, deepen into habit. Observing sensation without reacting is said to let old patterns surface and fade.</p></div></div></div><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Equanimity</span><span class="acc-title">Not Indifference</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Equanimity means a balanced mind that experiences fully without clinging or pushing away, which is different from suppression or numbness.</p></div></div></div><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Non-sectarian</span><span class="acc-title">Universal Presentation</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Goenka taught that the technique is a method for the mind, available to people of any faith or none.</p></div></div></div></div></section>
+<hr class="divider" />
+
+<section id="cautions"><div class="section-label">// Depth &amp; Direction</div><h2>Cautions</h2>
+<div class="accordion"><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Intensity</span><span class="acc-title">A Demanding Retreat</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Ten days of silence with roughly ten hours of daily meditation can bring up strong emotions and physical discomfort. This is not a gentle introduction for everyone.</p></div></div></div><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Health</span><span class="acc-title">Mental Health</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>People with a history of serious mental health conditions should talk to the course organizers beforehand, as the centres advise.</p></div></div></div><div class="acc-item"><button class="acc-header" aria-expanded="false"><div class="acc-title-wrap"><span class="acc-tag">Fidelity</span><span class="acc-title">One Technique</span></div><span class="acc-chevron">▾</span></button><div class="acc-body"><div class="acc-body-inner"><p>Centres ask students to practice only this technique during courses and to follow instructions exactly. Some find this reassuring and others find it rigid, so make the choice with open eyes.</p></div></div></div></div></section>
+<hr class="divider" />
+
+<section id="references"><div class="section-label">// Further Study</div><h2>References &amp; Resources</h2><div class="ref-grid">
+<a class="ref-card" href="https://www.dhamma.org" target="_blank" rel="noopener"><div class="ref-icon">🌐</div><div class="ref-info"><div class="ref-title">Dhamma.org</div><div class="ref-meta">Official course portal</div><div class="ref-desc">Information about the technique, centres worldwide, and how to apply for a 10-day course.</div></div></a>
+<a class="ref-card" href="https://www.pariyatti.org" target="_blank" rel="noopener"><div class="ref-icon">🌐</div><div class="ref-info"><div class="ref-title">Pariyatti</div><div class="ref-meta">Publisher of Goenka’s teachings</div><div class="ref-desc">Books, discourse recordings, and articles on Vipassana.</div></div></a>
+<a class="ref-card" href="https://en.wikipedia.org/wiki/S._N._Goenka" target="_blank" rel="noopener"><div class="ref-icon">🌐</div><div class="ref-info"><div class="ref-title">S. N. Goenka — Wikipedia</div><div class="ref-meta">Biography</div><div class="ref-desc">Overview of his life, lineage, and the spread of the courses.</div></div></a>
+<div class="ref-card static"><div class="ref-icon">📘</div><div class="ref-info"><div class="ref-title">The Art of Living: Vipassana Meditation as Taught by S. N. Goenka</div><div class="ref-meta">William Hart</div><div class="ref-desc">A widely read introduction to the technique and its background.</div></div></div>
+</div></section>
+</main></div>
+<script>
+  // ── THEME TOGGLE ──
+  const toggle = document.getElementById('theme-toggle');
+  const root   = document.documentElement;
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+
+  // ── FONT SIZE ──
+  let fontSize = 16;
+  document.getElementById('font-up').addEventListener('click', () => {
+    fontSize = Math.min(fontSize + 1, 22);
+    document.documentElement.style.fontSize = fontSize + 'px';
+  });
+  document.getElementById('font-down').addEventListener('click', () => {
+    fontSize = Math.max(fontSize - 1, 12);
+    document.documentElement.style.fontSize = fontSize + 'px';
+  });
+
+  // ── ACCORDION ──
+  document.querySelectorAll('.acc-header').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.acc-item');
+      const body = item.querySelector('.acc-body');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.acc-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.acc-body').style.maxHeight = '0';
+        el.querySelector('.acc-header').setAttribute('aria-expanded', 'false');
+      });
+
+      // Open clicked if it wasn't already open
+      if (!isOpen) {
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // ── ACTIVE NAV ON SCROLL ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav.sidebar a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
