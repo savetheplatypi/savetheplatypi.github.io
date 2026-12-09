@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "meditationSources": [
+    {
+      "id": "ucla",
+      "name": "UCLA",
+      "subtitle": "UCLA Mindful · Guided Meditations (English)",
+      "attribution": "\"Mindful Meditations\" by Diana Winston for UCLA Mindful (MARC) · © The Regents of the University of California · CC BY-NC-ND 4.0 · uclahealth.org/uclamindful",
+      "tracks": [
+        { "title": "Body Scan",         "duration": "3 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Scan-Meditation.mp3", "isLive": false },
+        { "title": "Breath·Sound·Body", "duration": "12 min", "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/02_Breath_Sound_Body_Meditation.mp3", "isLive": false },
+        { "title": "Breathing",         "duration": "5 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/01_Breathing_Meditation.mp3", "isLive": false },
+        { "title": "Complete Guide",    "duration": "19 min", "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/03_Complete_Meditation_Instructions.mp3", "isLive": false },
+        { "title": "Loving Kindness",   "duration": "9 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/05_Loving_Kindness_Meditation.mp3", "isLive": false },
+        { "title": "Difficulties",      "duration": "7 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/04_Meditation_for_Working_with_Difficulties.mp3", "isLive": false },
+        { "title": "Body & Sound",      "duration": "3 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Sound-Meditation.mp3", "isLive": false },
+        { "title": "Sleep Scan",        "duration": "13 min", "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Scan-for-Sleep.mp3", "isLive": false }
+      ]
+    }
+  ],
+  "musicSources": [
+    {
+      "id": "world",
+      "name": "World Traditions",
+      "subtitle": "Original 5-Minute Meditative Soundscapes from Six Continents",
+      "attribution": "Original ambient world meditation compositions hosted for VR BCI Meditation · savetheplatypi.github.io",
+      "tracks": [
+        { "title": "India · Tanpura & Bansuri",    "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/india-tanpura-bansuri.mp3", "isLive": false },
+        { "title": "Japan · Shakuhachi & Koto",    "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/japan-shakuhachi-koto.mp3", "isLive": false },
+        { "title": "Native America · Cedar Flute", "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/native-american-flute.mp3", "isLive": false },
+        { "title": "Europe · Celtic Mist Harp",    "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/europe-celtic-harp.mp3", "isLive": false },
+        { "title": "Africa · Kalimba & Kora",      "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/africa-kalimba-kora.mp3", "isLive": false },
+        { "title": "Andes · Panpipes & Mist",      "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/south-america-andes-panpipes.mp3", "isLive": false }
+      ]
+    }
+  ]
+}
