@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "meditationSources": [
     {
       "id": "ucla",
@@ -7,30 +7,250 @@
       "subtitle": "UCLA Mindful · Guided Meditations (English)",
       "attribution": "\"Mindful Meditations\" by Diana Winston for UCLA Mindful (MARC) · © The Regents of the University of California · CC BY-NC-ND 4.0 · uclahealth.org/uclamindful",
       "tracks": [
-        { "title": "Body Scan",         "duration": "3 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Scan-Meditation.mp3", "isLive": false },
-        { "title": "Breath·Sound·Body", "duration": "12 min", "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/02_Breath_Sound_Body_Meditation.mp3", "isLive": false },
-        { "title": "Breathing",         "duration": "5 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/01_Breathing_Meditation.mp3", "isLive": false },
-        { "title": "Complete Guide",    "duration": "19 min", "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/03_Complete_Meditation_Instructions.mp3", "isLive": false },
-        { "title": "Loving Kindness",   "duration": "9 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/05_Loving_Kindness_Meditation.mp3", "isLive": false },
-        { "title": "Difficulties",      "duration": "7 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/04_Meditation_for_Working_with_Difficulties.mp3", "isLive": false },
-        { "title": "Body & Sound",      "duration": "3 min",  "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Sound-Meditation.mp3", "isLive": false },
-        { "title": "Sleep Scan",        "duration": "13 min", "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Scan-for-Sleep.mp3", "isLive": false }
+        {
+          "title": "Body Scan",
+          "duration": "3 min",
+          "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Scan-Meditation.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Breath·Sound·Body",
+          "duration": "12 min",
+          "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/02_Breath_Sound_Body_Meditation.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Breathing",
+          "duration": "5 min",
+          "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/01_Breathing_Meditation.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Complete Guide",
+          "duration": "19 min",
+          "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/03_Complete_Meditation_Instructions.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Loving Kindness",
+          "duration": "9 min",
+          "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/05_Loving_Kindness_Meditation.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Difficulties",
+          "duration": "7 min",
+          "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/04_Meditation_for_Working_with_Difficulties.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Body & Sound",
+          "duration": "3 min",
+          "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Sound-Meditation.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Sleep Scan",
+          "duration": "13 min",
+          "url": "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Scan-for-Sleep.mp3",
+          "isLive": false
+        }
       ]
     }
   ],
   "musicSources": [
     {
-      "id": "world",
-      "name": "World Traditions",
-      "subtitle": "Original 5-Minute Meditative Soundscapes from Six Continents",
-      "attribution": "Original ambient world meditation compositions hosted for VR BCI Meditation · savetheplatypi.github.io",
+      "id": "zen",
+      "name": "Zen & East",
+      "subtitle": "30-Minute Eastern & Garden Meditation Soundscapes (No FX)",
+      "attribution": "Music: https://www.purple-planet.com · Royalty-free meditation music by Purple Planet Music (Chris Martyn & Geoff Harvey)",
       "tracks": [
-        { "title": "India · Tanpura & Bansuri",    "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/india-tanpura-bansuri.mp3", "isLive": false },
-        { "title": "Japan · Shakuhachi & Koto",    "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/japan-shakuhachi-koto.mp3", "isLive": false },
-        { "title": "Native America · Cedar Flute", "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/native-american-flute.mp3", "isLive": false },
-        { "title": "Europe · Celtic Mist Harp",    "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/europe-celtic-harp.mp3", "isLive": false },
-        { "title": "Africa · Kalimba & Kora",      "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/africa-kalimba-kora.mp3", "isLive": false },
-        { "title": "Andes · Panpipes & Mist",      "duration": "5 min", "url": "https://savetheplatypi.github.io/audio/world-meditation/south-america-andes-panpipes.mp3", "isLive": false }
+        {
+          "title": "A Touch Of Zen",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/a-touch-of-zen.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Tai Chi Chuan",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/tai-chi-chuan.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Yangtze Delta",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/yangtze-delta.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Subcontinent",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/subcontinent.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Garden Of Tranquility",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/garden-of-tranquility.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Monet's Garden",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/monets-garden.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Sundial",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/sundial.mp3",
+          "isLive": false
+        }
+      ]
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean & Water",
+      "subtitle": "30-Minute Ocean & Water Meditation Soundscapes (No FX)",
+      "attribution": "Music: https://www.purple-planet.com · Royalty-free meditation music by Purple Planet Music (Chris Martyn & Geoff Harvey)",
+      "tracks": [
+        {
+          "title": "Infinite Ocean",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/infinite-ocean.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Aquamarine",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/aquamarine.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Crystal Waters",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/crystal-waters.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Coral Reef",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/coral-reef.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Pacific Whalesong",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/pacific-whalesong.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Nautilus",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/nautilus.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Driftwood",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/driftwood.mp3",
+          "isLive": false
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "Nature & Sky",
+      "subtitle": "30-Minute Island, Desert & Sky Soundscapes (No FX)",
+      "attribution": "Music: https://www.purple-planet.com · Royalty-free meditation music by Purple Planet Music (Chris Martyn & Geoff Harvey)",
+      "tracks": [
+        {
+          "title": "Island Paradise",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/island-paradise.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Archipelago",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/archipelago.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Tropical Palms",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/tropical-palms.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Summer Haze",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/summer-haze.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Oasis",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/oasis.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Shifting Sands",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/shifting-sands.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Troposphere",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/troposphere.mp3",
+          "isLive": false
+        }
+      ]
+    },
+    {
+      "id": "stillness",
+      "name": "Deep Stillness",
+      "subtitle": "30-Minute Deep Relaxation & Sleep Soundscapes (No FX)",
+      "attribution": "Music: https://www.purple-planet.com · Royalty-free meditation music by Purple Planet Music (Chris Martyn & Geoff Harvey)",
+      "tracks": [
+        {
+          "title": "Deep Serenity",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/deep-serenity.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Deep Sleep",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/deep-sleep.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Spiritual Meditation",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/spiritual-meditation.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Reiki Healing",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/reiki-healing.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Celestial Visions",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/celestial-visions.mp3",
+          "isLive": false
+        },
+        {
+          "title": "Pandora",
+          "duration": "30 min",
+          "url": "https://savetheplatypi.github.io/audio/purple-planet/pandora.mp3",
+          "isLive": false
+        }
       ]
     }
   ]
