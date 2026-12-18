@@ -1,408 +1,1036 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1024, height=768">
-<title>UCLA Mindful — Guided Meditations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan Weaver — Application Development</title>
+<meta name="description" content="Independent application developer building at the confluence of neuroscience, spatial computing, meditation, and AI.">
+<meta property="og:title" content="Ryan Weaver — Application Development">
+<meta property="og:description" content="Applications at the confluence of neuroscience, spatial computing, meditation, and AI — including Drone Lot Overlays and VR BCI Meditation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://savetheplatypi.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://savetheplatypi.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b111b'/%3E%3Cpath d='M10 34c5 0 6-14 11-14s6 24 11 24 6-28 11-28 5 18 11 18' fill='none' stroke='%235eead4' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('stp-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  } catch (e) {}
+})();
+</script>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --ink:    #0e1520;
-    --deep:   #111c2e;
-    --mid:    #1a2a40;
-    --rim:    #243550;
-    --sage:   #7db89a;
-    --sage2:  #a8d4bf;
-    --gold:   #c9a96e;
-    --mist:   #ccd9e8;
-    --dim:    #6b82a0;
-    --err:    #e07070;
-    --err-bg: rgba(224,112,112,0.10);
-    --active-bg: rgba(125,184,154,0.14);
-    --active-border: #7db89a;
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
   }
 
-  html, body {
-    width: 1024px; height: 768px;
-    overflow: hidden;
-    background: var(--ink);
-    color: var(--mist);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
+  :root {
+    --bg: #080c12;
+    --bg-glow-1: rgba(79, 209, 197, 0.08);
+    --bg-glow-2: rgba(240, 184, 110, 0.06);
+    --surface: rgba(14, 21, 32, 0.72);
+    --surface-hover: rgba(20, 30, 46, 0.86);
+    --surface-solid: #101824;
+    --text: #e9eff7;
+    --text-soft: #b6c3d6;
+    --muted: #7f91ab;
+    --border: rgba(148, 175, 210, 0.14);
+    --border-hover: rgba(94, 234, 212, 0.42);
+    --accent: #5eead4;
+    --accent-soft: rgba(94, 234, 212, 0.12);
+    --accent-2: #f0b86e;
+    --accent-2-soft: rgba(240, 184, 110, 0.13);
+    --pill-bg: rgba(148, 175, 210, 0.08);
+    --shadow: 0 12px 36px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    --shadow-hover: 0 18px 46px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(94, 234, 212, 0.18);
+  }
+
+  :root[data-theme="light"] {
+    --bg: #f6f8fa;
+    --bg-glow-1: rgba(13, 148, 136, 0.07);
+    --bg-glow-2: rgba(194, 120, 32, 0.05);
+    --surface: rgba(255, 255, 255, 0.76);
+    --surface-hover: rgba(255, 255, 255, 0.94);
+    --surface-solid: #ffffff;
+    --text: #101826;
+    --text-soft: #38465c;
+    --muted: #5f6f86;
+    --border: rgba(15, 23, 42, 0.10);
+    --border-hover: rgba(13, 148, 136, 0.44);
+    --accent: #0d9488;
+    --accent-soft: rgba(13, 148, 136, 0.10);
+    --accent-2: #b86b1a;
+    --accent-2-soft: rgba(184, 107, 26, 0.10);
+    --pill-bg: rgba(15, 23, 42, 0.05);
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+    --shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(13, 148, 136, 0.16);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
   }
 
   body::before {
-    content: '';
-    position: fixed; inset: 0;
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
     background:
-      radial-gradient(ellipse 60% 50% at 80% 10%, rgba(125,184,154,0.07) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 40% at 15% 80%, rgba(125,184,154,0.05) 0%, transparent 65%),
-      radial-gradient(circle at 50% 50%, #1a2a40 0%, #0e1520 100%);
-    pointer-events: none; z-index: 0;
+      radial-gradient(ellipse 65% 50% at 82% 12%, var(--bg-glow-1), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 15% 84%, var(--bg-glow-2), transparent 68%);
+    transition: background 0.35s ease;
   }
 
-  .app {
-    position: relative; z-index: 1;
-    display: grid;
-    grid-template-rows: 72px 1fr 140px 48px;
-    height: 768px;
+  #eegCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
   }
 
-  /* ── HEADER ── */
-  header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 28px;
-    border-bottom: 1px solid rgba(125,184,154,0.15);
-    background: rgba(14,21,32,0.6);
-    backdrop-filter: blur(8px);
-  }
-  .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; letter-spacing: 0.08em; color: var(--mist); }
-  .logo span { color: var(--sage); }
-  .tagline { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); }
-
-  /* ── GRID ── */
-  .grid {
-    padding: 18px 28px 10px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 12px;
-    align-content: stretch;
-  }
-
-  .card {
+  /* ── Layout ── */
+  .page {
     position: relative;
-    background: var(--mid); border: 1px solid var(--rim); border-radius: 12px;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    gap: 8px; padding: 12px 10px;
+    z-index: 1;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Top Navigation ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 48px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .brand:hover .brand-mark {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eeg-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    user-select: none;
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .eeg-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .eeg-pill[data-state="active"] .eeg-dot {
+    background: var(--accent-2);
+    box-shadow: 0 0 10px var(--accent-2);
+  }
+
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    color: var(--text-soft);
+    display: grid;
+    place-items: center;
     cursor: pointer;
-    transition: border-color 0.2s, background 0.2s, transform 0.15s;
-    user-select: none; -webkit-tap-highlight-color: transparent; overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
   }
-  .card::before {
-    content: ''; position: absolute; inset: 0; border-radius: 11px;
-    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(125,184,154,0.08) 0%, transparent 100%);
-    opacity: 0; transition: opacity 0.25s;
+
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--border-hover);
+    transform: scale(1.06);
   }
-  .card:hover { border-color: rgba(125,184,154,0.45); background: rgba(26,42,64,0.9); transform: translateY(-1px); }
-  .card:hover::before { opacity: 1; }
-  .card:active { transform: scale(0.98); }
-  .card.playing { border-color: var(--active-border); background: var(--active-bg); box-shadow: 0 0 20px rgba(125,184,154,0.15), inset 0 0 20px rgba(125,184,154,0.05); }
-  .card.playing::before { opacity: 1; }
-  .card.loading { border-color: var(--gold); background: rgba(201,169,110,0.07); }
-  .card.errored { border-color: var(--err); background: var(--err-bg); }
-  .card.errored .card-title { color: var(--err); }
-  .card.errored .card-dur   { color: var(--err); opacity: 0.7; }
 
-  @keyframes pulse-ring {
-    0%   { box-shadow: 0 0 0 0 rgba(125,184,154,0.4), 0 0 20px rgba(125,184,154,0.15), inset 0 0 20px rgba(125,184,154,0.05); }
-    70%  { box-shadow: 0 0 0 8px rgba(125,184,154,0), 0 0 20px rgba(125,184,154,0.15), inset 0 0 20px rgba(125,184,154,0.05); }
-    100% { box-shadow: 0 0 0 0 rgba(125,184,154,0), 0 0 20px rgba(125,184,154,0.15), inset 0 0 20px rgba(125,184,154,0.05); }
+  .theme-toggle:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
-  .card.playing:not(.paused) { animation: pulse-ring 2.5s ease-out infinite; }
 
-  .card-icon { font-size: 28px; line-height: 1; filter: saturate(0.8); transition: filter 0.2s; }
-  .card.playing .card-icon { filter: saturate(1.2); }
-  .card.loading .card-icon { display: none; }
+  .theme-toggle .icon-sun { display: none; }
+  .theme-toggle .icon-moon { display: block; }
+  :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
-  .card-title {
-    font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400;
-    letter-spacing: 0.02em; text-align: center; color: var(--mist); line-height: 1.25; transition: color 0.2s;
+  /* ── Hero / Bio ── */
+  .hero {
+    max-width: 680px;
+    margin-bottom: 64px;
   }
-  .card.playing .card-title { color: var(--sage2); }
 
-  .card-dur { font-size: 11px; letter-spacing: 0.12em; color: var(--dim); text-transform: uppercase; transition: color 0.2s; }
-  .card.playing .card-dur { color: var(--sage); }
-
-  .card-state {
-    position: absolute; top: 8px; right: 10px;
-    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity 0.2s;
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin-bottom: 16px;
   }
-  .card.playing .card-state { opacity: 1; color: var(--sage); }
-  .card.loading .card-state { opacity: 1; color: var(--gold); }
-  .card.errored .card-state { opacity: 1; color: var(--err); }
 
-  @keyframes wave { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.6); } }
-  .wave-bars { display: none; gap: 2px; align-items: center; height: 14px; }
-  .card.playing:not(.paused) .wave-bars { display: flex; }
-  .wave-bars span { display: block; width: 3px; height: 14px; background: var(--sage); border-radius: 2px; animation: wave 0.9s ease-in-out infinite; }
-  .wave-bars span:nth-child(2) { animation-delay: 0.15s; height: 10px; }
-  .wave-bars span:nth-child(3) { animation-delay: 0.30s; height: 14px; }
-  .wave-bars span:nth-child(4) { animation-delay: 0.10s; height: 8px; }
-  .wave-bars span:nth-child(5) { animation-delay: 0.25s; height: 12px; }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .spinner { display: none; width: 18px; height: 18px; border: 2px solid rgba(201,169,110,0.3); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; }
-  .card.loading .spinner { display: block; }
-
-  /* ── PLAYER BAR ── */
-  .player {
-    border-top: 1px solid rgba(125,184,154,0.12);
-    background: rgba(14,21,32,0.8); backdrop-filter: blur(10px);
-    display: grid; grid-template-rows: auto auto;
-    padding: 8px 28px 6px; gap: 7px;
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: currentColor;
   }
-  .now-playing { display: flex; align-items: center; gap: 14px; }
-  .np-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); white-space: nowrap; }
-  .np-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; font-style: italic; color: var(--mist); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.2s; }
-  .np-title.idle   { color: var(--dim); font-style: normal; }
-  .np-title.errmsg { color: var(--err); font-style: normal; font-size: 13px; }
-  .np-time { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--dim); white-space: nowrap; }
 
-  .controls { display: flex; align-items: center; gap: 12px; }
-  .btn-ctrl { background: none; border: 1px solid var(--rim); border-radius: 8px; color: var(--mist); font-size: 36px; width: 80px; height: 72px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; flex-shrink: 0; }
-  .btn-ctrl:hover { border-color: var(--sage); background: var(--active-bg); }
-  .btn-ctrl.primary { border-color: var(--sage); background: rgba(125,184,154,0.12); width: 88px; height: 76px; font-size: 40px; }
-  .btn-ctrl.primary:hover { background: rgba(125,184,154,0.22); }
-  .btn-ctrl:disabled { opacity: 0.35; cursor: default; }
+  h1 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 7vw, 4.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
 
-  .progress-wrap { flex: 1; }
-  .progress-track { width: 100%; height: 6px; background: var(--rim); border-radius: 3px; position: relative; cursor: pointer; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--sage) 0%, var(--sage2) 100%); border-radius: 3px; width: 0%; transition: width 0.5s linear; pointer-events: none; }
+  .bio {
+    font-size: clamp(1rem, 2.2vw, 1.12rem);
+    color: var(--text-soft);
+    font-weight: 300;
+    max-width: 62ch;
+    margin-bottom: 28px;
+  }
 
-  .vol-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .vol-icon { font-size: 15px; color: var(--dim); }
-  input[type=range].vol-slider { -webkit-appearance: none; width: 140px; height: 4px; background: var(--rim); border-radius: 2px; outline: none; cursor: pointer; }
-  input[type=range].vol-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--sage); cursor: pointer; }
+  .bio strong {
+    color: var(--text);
+    font-weight: 500;
+  }
 
-  /* ── FOOTER ── */
-  footer { display: flex; align-items: center; justify-content: center; padding: 0 28px; border-top: 1px solid rgba(125,184,154,0.08); background: rgba(14,21,32,0.5); }
-  .attribution { font-size: 10px; color: var(--dim); text-align: center; letter-spacing: 0.04em; line-height: 1.5; }
-  .attribution a { color: var(--sage); text-decoration: none; }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+  }
+
+  .socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 400;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .socials a:hover {
+    color: var(--accent);
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+  }
+
+  .socials svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  /* ── Projects Section ── */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+  }
+
+  h2::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .band-legend {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .project-card:hover::before {
+    opacity: 0.85;
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .project-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  .project-card.bci .project-icon {
+    background: var(--accent-2-soft);
+    color: var(--accent-2);
+  }
+
+  .project-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--pill-bg);
+  }
+
+  .project-card h3 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: 1.85rem;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .project-desc {
+    font-size: 0.94rem;
+    color: var(--text-soft);
+    font-weight: 300;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin-bottom: 22px;
+  }
+
+  .tech-list li {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border-hover);
+  }
+
+  .project-card.bci .btn-primary {
+    background: var(--accent-2-soft);
+    color: var(--accent-2);
+    border-color: rgba(240, 184, 110, 0.42);
+  }
+
+  :root[data-theme="light"] .project-card.bci .btn-primary {
+    border-color: rgba(184, 107, 26, 0.36);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    color: var(--text);
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: auto;
+    padding-top: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  footer a {
+    color: var(--text-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  footer a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .footer-hint {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    opacity: 0.78;
+  }
+
+  @media (max-width: 760px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+    .topbar {
+      padding-bottom: 36px;
+    }
+    .hero {
+      margin-bottom: 48px;
+    }
+    .band-legend {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .page {
+      padding: 20px 18px 48px;
+    }
+    .eeg-pill {
+      display: none;
+    }
+    .project-card {
+      padding: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 </style>
 </head>
 <body>
 
-<div class="app">
+<canvas id="eegCanvas" aria-hidden="true"></canvas>
 
-  <header>
-    <div class="logo">UCLA <span>Mindful</span></div>
-    <div class="tagline">Guided Meditations · English</div>
-  </header>
+<div class="page">
+  <nav class="topbar" aria-label="Header navigation">
+    <a class="brand" href="https://savetheplatypi.github.io/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 13h3.2l2.2-6.5L10.6 18l3-11 2.6 8.2L18.4 13H22"/>
+        </svg>
+      </span>
+      <span>savetheplatypi</span>
+    </a>
 
-  <div class="grid" id="grid"></div>
-
-  <div class="player">
-    <div class="now-playing">
-      <span class="np-label">Now Playing</span>
-      <span class="np-title idle" id="npTitle">Select a meditation to begin</span>
-      <span class="np-time" id="npTime"></span>
-    </div>
-    <div class="controls">
-      <button class="btn-ctrl" id="btnPrev" title="Previous" disabled>⏮</button>
-      <button class="btn-ctrl primary" id="btnPlay" title="Play / Pause" disabled>▶</button>
-      <button class="btn-ctrl" id="btnNext" title="Next" disabled>⏭</button>
-      <div class="progress-wrap">
-        <div class="progress-track" id="progressTrack">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+    <div class="topbar-right">
+      <div class="eeg-pill" id="eegPill" data-state="calm" title="Background EEG waves respond to cursor movement and clicks">
+        <span class="eeg-dot" aria-hidden="true"></span>
+        <span id="eegReadout">α · calm · 10.0 Hz</span>
       </div>
-      <div class="vol-wrap">
-        <span class="vol-icon">🔊</span>
-        <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.02" value="0.85">
-      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle bright / dark theme">
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+        </svg>
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/>
+        </svg>
+      </button>
     </div>
-  </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Application Development</div>
+      <h1>Ryan Weaver</h1>
+      <p class="bio">
+        Building applications at the confluence of <strong>Neuroscience</strong>, <strong>Meditation</strong>, <strong>AI</strong>, and <strong>VR</strong> — turning live brainwave signals, 3D geospatial telemetry, and spatial interfaces into calm, focused software.
+      </p>
+
+      <ul class="socials" aria-label="Social links">
+        <li>
+          <a href="https://x.com/SaveThePlatypi" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h4.2l11.8 16h-4.2z"/>
+              <path d="M4.5 20l6.8-7.4M19.5 4l-6.6 7.1"/>
+            </svg>
+            <span>X</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/savetheplatypi/" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M8 11v6M12 17v-6m0 2.2a2.7 2.7 0 0 1 5.4 0V17"/>
+              <circle cx="8" cy="7.8" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/savetheplatypi" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-4.3 1.4-4.3-2.4-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </header>
+
+    <section aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h2 id="projects-heading">Current Projects</h2>
+        <span class="band-legend" aria-hidden="true">δ · θ · α · β · γ</span>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Drone Lot Overlays -->
+        <article class="project-card">
+          <div class="project-meta">
+            <div class="project-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 3 21 8 12 13 3 8 12 3"/>
+                <polyline points="3 13 12 18 21 13"/>
+                <polyline points="3 17.5 12 22 21 17.5"/>
+              </svg>
+            </div>
+            <span class="project-badge">v1.1 · Windows &amp; macOS</span>
+          </div>
+
+          <h3>Drone Lot Overlays</h3>
+          <p class="project-desc">
+            3D terrain-draped property boundaries and animated labels for 4K drone footage — in seconds, not hours. Combines DJI gimbal telemetry, EGM96 geoid lock, and USGS 3D elevation to batch-export straight-alpha ProRes 4444 overlays and synced XML timelines for DaVinci Resolve and Premiere Pro.
+          </p>
+
+          <ul class="tech-list" aria-label="Technologies used">
+            <li>Electron</li>
+            <li>React</li>
+            <li>Three.js</li>
+            <li>Python 3D</li>
+            <li>ProRes 4444</li>
+          </ul>
+
+          <div class="project-links">
+            <a class="btn btn-primary" href="https://github.com/savetheplatypi/Drone_Lot_Overlays" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/savetheplatypi/Drone_Lot_Overlays/releases/latest" target="_blank" rel="noopener noreferrer">
+              <span>Download Release</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: VR BCI Meditation -->
+        <article class="project-card bci">
+          <div class="project-meta">
+            <div class="project-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.5 4a3.5 3.5 0 0 0-3.4 2.7A3.2 3.2 0 0 0 4 9.7a3.3 3.3 0 0 0 .9 2.3A3.5 3.5 0 0 0 7 18.2V19a2 2 0 0 0 2 2h1.5V4H9.5z"/>
+                <path d="M14.5 4a3.5 3.5 0 0 1 3.4 2.7A3.2 3.2 0 0 1 20 9.7a3.3 3.3 0 0 1-.9 2.3A3.5 3.5 0 0 1 17 18.2V19a2 2 0 0 1-2 2h-1.5V4h1z"/>
+              </svg>
+            </div>
+            <span class="project-badge">v2.3.1 · PCVR &amp; Desktop</span>
+          </div>
+
+          <h3>VR BCI Meditation</h3>
+          <p class="project-desc">
+            Real-time neurofeedback meditation built in Unreal Engine 5.8. Streams live EEG data from a Neurosity Crown so your Calm transitions seamlessly across four forest seasons and your Focus shifts the sky — complete with OpenXR VR &amp; desktop fallback, guided audio, meditation timer, and 1 Hz session graphs.
+          </p>
+
+          <ul class="tech-list" aria-label="Technologies used">
+            <li>Unreal Engine 5.8</li>
+            <li>C++</li>
+            <li>OpenXR</li>
+            <li>Neurosity BCI</li>
+            <li>Node.js</li>
+          </ul>
+
+          <div class="project-links">
+            <a class="btn btn-primary" href="https://store.steampowered.com/app/1441040/VR_BCI_Meditation" target="_blank" rel="noopener noreferrer">
+              <span>Free on Steam</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="attribution">
-      "Mindful Meditations" by Diana Winston · UCLA Mindful · ©2011–2024 The Regents of the University of California ·
-      Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a> ·
-      Non-commercial · No derivatives · Attribution required ·
-      <a href="https://www.uclahealth.org/uclamindful/guided-meditations" target="_blank">uclahealth.org/uclamindful</a>
-    </div>
+    <span>Ryan Weaver · <a href="https://robcob.com/" target="_blank" rel="noopener noreferrer">robcob.com</a></span>
+    <span class="footer-hint">Move cursor to modulate cortical waves</span>
   </footer>
-
 </div>
 
-<!--
-  referrerpolicy="no-referrer": prevents the browser from sending a Referer header
-  to CloudFront, which is the most common cause of 403 hotlink-protection blocks
-  when this page is served from a non-UCLA origin (local file, VR browser, etc.).
-  preload="none": avoids fetching any audio until the user explicitly clicks.
--->
-<audio id="audio" preload="none" referrerpolicy="no-referrer"></audio>
-
 <script>
-const meditations = [
-  { title: "Body Scan",         dur: "3 min",  icon: "🫁", src: "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Scan-Meditation.mp3" },
-  { title: "Breath·Sound·Body", dur: "12 min", icon: "🌬", src: "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/02_Breath_Sound_Body_Meditation.mp3" },
-  { title: "Breathing",         dur: "5 min",  icon: "🌊", src: "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/01_Breathing_Meditation.mp3" },
-  { title: "Complete Guide",    dur: "19 min", icon: "🧘", src: "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/03_Complete_Meditation_Instructions.mp3" },
-  { title: "Loving Kindness",   dur: "9 min",  icon: "🤍", src: "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/05_Loving_Kindness_Meditation.mp3" },
-  { title: "Difficulties",      dur: "7 min",  icon: "🌿", src: "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/04_Meditation_for_Working_with_Difficulties.mp3" },
-  { title: "Body & Sound",      dur: "3 min",  icon: "🔔", src: "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Sound-Meditation.mp3" },
-  { title: "Sleep Scan",        dur: "13 min", icon: "🌙", src: "https://d1cy5zxxhbcbkk.cloudfront.net/guided-meditations/Body-Scan-for-Sleep.mp3" },
-];
+(function () {
+  /* ── Theme Toggle ── */
+  var root = document.documentElement;
+  var toggleBtn = document.getElementById('themeToggle');
+  toggleBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('stp-theme', next); } catch (e) {}
+  });
 
-const audio         = document.getElementById('audio');
-const grid          = document.getElementById('grid');
-const npTitle       = document.getElementById('npTitle');
-const npTime        = document.getElementById('npTime');
-const progressFill  = document.getElementById('progressFill');
-const progressTrack = document.getElementById('progressTrack');
-const btnPlay       = document.getElementById('btnPlay');
-const btnPrev       = document.getElementById('btnPrev');
-const btnNext       = document.getElementById('btnNext');
-const volSlider     = document.getElementById('volSlider');
+  /* ── Interactive EEG Brainwave Canvas ── */
+  var canvas = document.getElementById('eegCanvas');
+  var ctx = canvas.getContext('2d');
+  var pill = document.getElementById('eegPill');
+  var readout = document.getElementById('eegReadout');
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let currentIdx = -1;
-let cards = [];
+  var width = 0;
+  var height = 0;
+  var dpr = 1;
 
-// ── Build cards ───────────────────────────────────────────────────────────────
-meditations.forEach((m, i) => {
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = `
-    <span class="card-state"></span>
-    <div class="spinner"></div>
-    <span class="card-icon">${m.icon}</span>
-    <div class="wave-bars"><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="card-title">${m.title}</div>
-    <div class="card-dur">${m.dur}</div>
-  `;
-  card.addEventListener('click', () => handleCardClick(i));
-  grid.appendChild(card);
-  cards.push(card);
-});
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-function setCardState(i, state) {
-  // state: '' | 'loading' | 'playing' | 'paused' | 'errored'
-  const c = cards[i];
-  c.classList.remove('loading', 'playing', 'paused', 'errored');
-  if (state) c.classList.add(state);
-  if (state === 'paused') c.classList.add('playing'); // keep green border, drop pulse
+  // Pointer physics (smooth damped neural stimulus)
+  var pointer = {
+    x: width * 0.5,
+    y: height * 0.45,
+    tx: width * 0.5,
+    ty: height * 0.45,
+    active: false,
+    energy: 0,      // 0 = deep calm alpha/theta, 1 = focused beta/gamma
+    targetEnergy: 0,
+    lastX: 0,
+    lastY: 0,
+    lastMoveAt: 0
+  };
 
-  const label = c.querySelector('.card-state');
-  label.textContent = { loading:'Loading…', playing:'Playing', paused:'Paused', errored:'Error' }[state] || '';
-}
+  var pulses = []; // Click evoked-potential ripples
 
-function clearAllCards() { cards.forEach((_, i) => setCardState(i, '')); }
+  function onPointerMove(e) {
+    var now = performance.now();
+    var dx = e.clientX - pointer.lastX;
+    var dy = e.clientY - pointer.lastY;
+    var dist = Math.hypot(dx, dy);
 
-function fmt(s) {
-  if (!isFinite(s) || isNaN(s)) return '';
-  return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-}
+    pointer.tx = e.clientX;
+    pointer.ty = e.clientY;
+    if (!pointer.active) {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+    }
 
-function setNowPlaying(text, cls) {
-  npTitle.className = 'np-title' + (cls ? ' '+cls : '');
-  npTitle.textContent = text;
-}
+    var boost = Math.min(dist / 120, 1);
+    pointer.targetEnergy = Math.min(1, Math.max(pointer.targetEnergy, 0.12 + boost * 0.48));
+    pointer.lastX = e.clientX;
+    pointer.lastY = e.clientY;
+    pointer.lastMoveAt = now;
+  }
 
-function enableControls(on) {
-  btnPlay.disabled = !on;
-  btnPrev.disabled = !on;
-  btnNext.disabled = !on;
-}
-
-function handleAudioError(msg) {
-  if (currentIdx < 0) return;
-  setCardState(currentIdx, 'errored');
-  setNowPlaying((msg || 'Playback error') + ' — tap card to retry', 'errmsg');
-  btnPlay.textContent = '▶';
-  npTime.textContent = '';
-}
-
-// ── Load & play ───────────────────────────────────────────────────────────────
-function loadAndPlay(i) {
-  const m = meditations[i];
-  currentIdx = i;
-
-  clearAllCards();
-  setCardState(i, 'loading');
-  setNowPlaying(m.title);
-  npTime.textContent = '';
-  progressFill.style.width = '0%';
-  btnPlay.textContent = '⏸';
-  enableControls(true);
-
-  // Fully reset the element before loading a new source.
-  // This clears any prior error state that would block play().
-  audio.pause();
-  audio.removeAttribute('src');
-  audio.load();          // reset
-
-  audio.src = m.src;
-  audio.volume = parseFloat(volSlider.value);
-  audio.load();          // begin fetch
-
-  // play() is Promise-based in modern browsers — always catch rejections.
-  const p = audio.play();
-  if (p !== undefined) {
-    p.catch(err => {
-      console.error('[UCLA Mindful] play() rejected —', err.name + ':', err.message);
-      handleAudioError(err.name === 'NotAllowedError' ? 'Autoplay blocked' : err.name);
+  function onPointerDown(e) {
+    if (e.target && e.target.closest && e.target.closest('a, button')) return;
+    pulses.push({
+      x: e.clientX,
+      y: e.clientY,
+      born: performance.now(),
+      maxRadius: Math.max(width, height) * 0.48
     });
+    pointer.targetEnergy = Math.min(1, pointer.targetEnergy + 0.18);
   }
-}
 
-function handleCardClick(i) {
-  // Re-clicking the active card toggles pause; clicking a new card loads it.
-  if (i === currentIdx && !audio.error) {
-    togglePlay();
+  function onPointerLeave() {
+    pointer.active = false;
+  }
+
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerdown', onPointerDown, { passive: true });
+  document.addEventListener('mouseleave', onPointerLeave, { passive: true });
+
+  // 5 EEG frequency channels (Delta, Theta, Alpha, Beta, Gamma) with continuous integrated phases
+  var channels = [
+    { name: 'delta', yFrac: 0.16, freq: 0.0042, speed: 0.24, amp: 13, harmonic: 0.009,  accent: 'muted', width: 1.15, phase1: 0.4, phase2: 0.6 },
+    { name: 'theta', yFrac: 0.34, freq: 0.0068, speed: 0.36, amp: 12, harmonic: 0.015,  accent: 'teal',  width: 1.30, phase1: 1.7, phase2: 2.4 },
+    { name: 'alpha', yFrac: 0.52, freq: 0.0098, speed: 0.48, amp: 15, harmonic: 0.021,  accent: 'teal',  width: 1.65, phase1: 3.1, phase2: 4.3 },
+    { name: 'beta',  yFrac: 0.70, freq: 0.0145, speed: 0.64, amp: 10, harmonic: 0.031,  accent: 'gold',  width: 1.25, phase1: 4.4, phase2: 6.1 },
+    { name: 'gamma', yFrac: 0.86, freq: 0.0210, speed: 0.82, amp: 7,  harmonic: 0.044,  accent: 'muted', width: 1.00, phase1: 5.8, phase2: 8.1 }
+  ];
+
+  function getPalette() {
+    var isLight = root.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      return {
+        teal: [13, 148, 136],
+        gold: [184, 107, 26],
+        muted: [71, 85, 105],
+        baseAlpha: 0.15,
+        boostAlpha: 0.20,
+        synapseAlpha: 0.20
+      };
+    }
+    return {
+      teal: [94, 234, 212],
+      gold: [240, 184, 110],
+      muted: [148, 175, 210],
+      baseAlpha: 0.15,
+      boostAlpha: 0.24,
+      synapseAlpha: 0.22
+    };
+  }
+
+  function rgba(rgb, a) {
+    return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a.toFixed(3) + ')';
+  }
+
+  var lastFrameTime = performance.now();
+  var lastReadoutUpdate = 0;
+  var ripplePhase = 0;
+
+  function draw(now) {
+    var dt = Math.min(Math.max((now - lastFrameTime) * 0.001, 0), 0.05);
+    lastFrameTime = now;
+    var t = now * 0.001;
+    var pal = getPalette();
+
+    // Smoothly damp pointer position & arousal energy
+    pointer.x += (pointer.tx - pointer.x) * 0.05;
+    pointer.y += (pointer.ty - pointer.y) * 0.05;
+
+    if (now - pointer.lastMoveAt > 240) {
+      pointer.targetEnergy *= 0.985;
+    }
+    pointer.energy += (pointer.targetEnergy - pointer.energy) * 0.035;
+
+    // Integrate phases continuously so subtle speed changes never whip the waves
+    var speedFactor = 1 + pointer.energy * 0.12;
+    ripplePhase += dt * 0.65;
+    for (var p = 0; p < channels.length; p++) {
+      channels[p].phase1 += dt * channels[p].speed * speedFactor;
+      channels[p].phase2 += dt * channels[p].speed * 0.62;
+    }
+
+    // Update subtle EEG state indicator every ~240ms
+    if (readout && now - lastReadoutUpdate > 240) {
+      lastReadoutUpdate = now;
+      var e = pointer.energy;
+      if (e > 0.36) {
+        var hz = (12.4 + e * 3.8).toFixed(1);
+        readout.textContent = 'β · focus · ' + hz + ' Hz';
+        pill.setAttribute('data-state', 'active');
+      } else {
+        var calmHz = (8.6 + Math.sin(t * 0.4) * 0.6 + e * 2.2).toFixed(1);
+        readout.textContent = 'α · calm · ' + calmHz + ' Hz';
+        pill.setAttribute('data-state', 'calm');
+      }
+    }
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Prune expired click pulses
+    for (var pIdx = pulses.length - 1; pIdx >= 0; pIdx--) {
+      if (now - pulses[pIdx].born > 2800) pulses.splice(pIdx, 1);
+    }
+
+    var step = Math.max(6, Math.round(width / 180));
+    var radiusX = Math.max(220, width * 0.24);
+    var radiusY = Math.max(170, height * 0.24);
+    var synapsePoints = [];
+
+    for (var c = 0; c < channels.length; c++) {
+      var ch = channels[c];
+      var baseY = height * ch.yFrac;
+      var rgb = pal[ch.accent];
+
+      // Vertical proximity of cursor to this EEG channel
+      var dyCh = pointer.active ? Math.abs(pointer.y - baseY) : 9999;
+      var chInfluence = pointer.active ? Math.exp(-(dyCh * dyCh) / (2 * radiusY * radiusY)) : 0;
+      var lineAlpha = pal.baseAlpha + chInfluence * pal.boostAlpha * (0.45 + pointer.energy * 0.45);
+
+      ctx.beginPath();
+      ctx.lineWidth = ch.width + chInfluence * 0.45;
+      ctx.strokeStyle = rgba(rgb, lineAlpha);
+
+      var bestDist = 9999;
+      var bestPt = null;
+
+      for (var x = -step; x <= width + step; x += step) {
+        var dx = pointer.active ? (x - pointer.x) : 9999;
+        var gaussX = pointer.active ? Math.exp(-(dx * dx) / (2 * radiusX * radiusX)) : 0;
+        var localField = gaussX * chInfluence;
+
+        // Primary brainwave + subtle secondary harmonic
+        var phaseShift = localField * (dx * 0.0008);
+        var w1 = Math.sin(x * ch.freq + ch.phase1 + phaseShift);
+        var w2 = Math.sin(x * ch.harmonic - ch.phase2) * 0.40;
+
+        // Subtle cursor-induced cortical ripple
+        var ripple = localField * Math.sin(x * 0.024 - ripplePhase + ch.phase1) * (0.6 + pointer.energy * 1.8);
+
+        // Gentle click evoked-potential ring waves
+        var pulseOffset = 0;
+        for (var k = 0; k < pulses.length; k++) {
+          var pulse = pulses[k];
+          var age = (now - pulse.born) / 2800; // 0..1
+          var ringR = age * pulse.maxRadius;
+          var distToPulse = Math.hypot(x - pulse.x, baseY - pulse.y);
+          var ringDelta = distToPulse - ringR;
+          var env = Math.exp(-(ringDelta * ringDelta) / 4200) * (1 - age);
+          pulseOffset += Math.sin(ringDelta * 0.045) * env * 4.5;
+        }
+
+        // Gentle breathing pull toward cursor
+        var attract = localField * ((pointer.y - baseY) * 0.035);
+        var amp = ch.amp * (1 + localField * (0.14 + pointer.energy * 0.16));
+        var y = baseY + (w1 + w2) * amp + ripple + pulseOffset + attract;
+
+        if (x === -step) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+
+        // Capture nearest point on this wave to cursor for delicate synaptic linkage
+        if (pointer.active && localField > 0.22) {
+          var dCursor = Math.hypot(x - pointer.x, y - pointer.y);
+          if (dCursor < bestDist) {
+            bestDist = dCursor;
+            bestPt = { x: x, y: y, rgb: rgb, strength: localField };
+          }
+        }
+      }
+
+      ctx.stroke();
+
+      if (bestPt) {
+        synapsePoints.push(bestPt);
+      }
+    }
+
+    // Subtle synaptic filaments linking cursor-excited wave nodes
+    if (synapsePoints.length > 1) {
+      for (var i = 0; i < synapsePoints.length; i++) {
+        var a = synapsePoints[i];
+        // Tiny glowing node on the wave
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 2.2 + a.strength * 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(a.rgb, pal.synapseAlpha * a.strength * 1.5);
+        ctx.fill();
+
+        if (i + 1 < synapsePoints.length) {
+          var b = synapsePoints[i + 1];
+          var linkAlpha = pal.synapseAlpha * Math.min(a.strength, b.strength) * 0.75;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.lineWidth = 0.85;
+          ctx.strokeStyle = rgba(a.rgb, linkAlpha);
+          ctx.stroke();
+        }
+      }
+    }
+
+    if (!prefersReduced) {
+      requestAnimationFrame(draw);
+    }
+  }
+
+  if (prefersReduced) {
+    draw(performance.now());
   } else {
-    loadAndPlay(i);
+    requestAnimationFrame(draw);
   }
-}
-
-function togglePlay() {
-  if (currentIdx < 0) return;
-  if (audio.paused) {
-    const p = audio.play();
-    if (p !== undefined) p.catch(err => {
-      console.error('[UCLA Mindful] resume rejected —', err.name + ':', err.message);
-      handleAudioError(err.name);
-    });
-  } else {
-    audio.pause();
-  }
-}
-
-// ── Audio events ──────────────────────────────────────────────────────────────
-audio.addEventListener('play',    () => { if (currentIdx >= 0) { setCardState(currentIdx, 'playing'); setNowPlaying(meditations[currentIdx].title); btnPlay.textContent = '⏸'; } });
-audio.addEventListener('pause',   () => { if (currentIdx >= 0) { setCardState(currentIdx, 'paused');  btnPlay.textContent = '▶'; } });
-audio.addEventListener('waiting', () => { if (currentIdx >= 0) setCardState(currentIdx, 'loading'); });
-audio.addEventListener('canplay', () => { if (currentIdx >= 0 && cards[currentIdx].classList.contains('loading')) setCardState(currentIdx, audio.paused ? 'paused' : 'playing'); });
-
-audio.addEventListener('timeupdate', () => {
-  if (!audio.duration) return;
-  progressFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
-  npTime.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
-});
-
-audio.addEventListener('ended', () => {
-  if (currentIdx >= 0) {
-    setCardState(currentIdx, '');
-    setNowPlaying(meditations[currentIdx].title + ' — complete', 'idle');
-    btnPlay.textContent = '▶';
-    progressFill.style.width = '0%';
-    npTime.textContent = '';
-  }
-});
-
-audio.addEventListener('error', () => {
-  const codes = { 1:'Aborted', 2:'Network error', 3:'Decode error', 4:'Not supported' };
-  const msg = audio.error ? (codes[audio.error.code] || `Error ${audio.error.code}`) : 'Load failed';
-  console.error('[UCLA Mindful] audio error —', msg, '|', audio.src);
-  handleAudioError(msg);
-});
-
-// ── Controls ──────────────────────────────────────────────────────────────────
-btnPlay.addEventListener('click', togglePlay);
-btnPrev.addEventListener('click', () => { if (currentIdx > 0) loadAndPlay(currentIdx - 1); });
-btnNext.addEventListener('click', () => loadAndPlay((currentIdx + 1) % meditations.length));
-
-progressTrack.addEventListener('click', e => {
-  if (!audio.duration) return;
-  const r = progressTrack.getBoundingClientRect();
-  audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
-});
-
-volSlider.addEventListener('input', () => { audio.volume = parseFloat(volSlider.value); });
+})();
 </script>
 </body>
 </html>
