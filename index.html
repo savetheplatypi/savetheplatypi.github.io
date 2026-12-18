@@ -815,8 +815,8 @@
       pointer.active = true;
     }
 
-    var boost = Math.min(dist / 120, 1);
-    pointer.targetEnergy = Math.min(1, Math.max(pointer.targetEnergy, 0.12 + boost * 0.48));
+    var boost = Math.min(dist / 36, 1);
+    pointer.targetEnergy = Math.min(1, Math.max(pointer.targetEnergy, 0.22 + boost * 0.78));
     pointer.lastX = e.clientX;
     pointer.lastY = e.clientY;
     pointer.lastMoveAt = now;
@@ -828,9 +828,9 @@
       x: e.clientX,
       y: e.clientY,
       born: performance.now(),
-      maxRadius: Math.max(width, height) * 0.48
+      maxRadius: Math.max(width, height) * 0.52
     });
-    pointer.targetEnergy = Math.min(1, pointer.targetEnergy + 0.18);
+    pointer.targetEnergy = Math.min(1, pointer.targetEnergy + 0.45);
   }
 
   function onPointerLeave() {
@@ -843,11 +843,11 @@
 
   // 5 EEG frequency channels (Delta, Theta, Alpha, Beta, Gamma) with continuous integrated phases
   var channels = [
-    { name: 'delta', yFrac: 0.16, freq: 0.0042, speed: 0.24, amp: 13, harmonic: 0.009,  accent: 'muted', width: 1.15, phase1: 0.4, phase2: 0.6 },
-    { name: 'theta', yFrac: 0.34, freq: 0.0068, speed: 0.36, amp: 12, harmonic: 0.015,  accent: 'teal',  width: 1.30, phase1: 1.7, phase2: 2.4 },
-    { name: 'alpha', yFrac: 0.52, freq: 0.0098, speed: 0.48, amp: 15, harmonic: 0.021,  accent: 'teal',  width: 1.65, phase1: 3.1, phase2: 4.3 },
-    { name: 'beta',  yFrac: 0.70, freq: 0.0145, speed: 0.64, amp: 10, harmonic: 0.031,  accent: 'gold',  width: 1.25, phase1: 4.4, phase2: 6.1 },
-    { name: 'gamma', yFrac: 0.86, freq: 0.0210, speed: 0.82, amp: 7,  harmonic: 0.044,  accent: 'muted', width: 1.00, phase1: 5.8, phase2: 8.1 }
+    { name: 'delta', yFrac: 0.16, freq: 0.0042, speed: 0.55, amp: 14, harmonic: 0.009,  accent: 'muted', width: 1.15, phase1: 0.4, phase2: 0.6 },
+    { name: 'theta', yFrac: 0.34, freq: 0.0068, speed: 0.85, amp: 13, harmonic: 0.015,  accent: 'teal',  width: 1.30, phase1: 1.7, phase2: 2.4 },
+    { name: 'alpha', yFrac: 0.52, freq: 0.0098, speed: 1.15, amp: 16, harmonic: 0.021,  accent: 'teal',  width: 1.65, phase1: 3.1, phase2: 4.3 },
+    { name: 'beta',  yFrac: 0.70, freq: 0.0145, speed: 1.65, amp: 11, harmonic: 0.031,  accent: 'gold',  width: 1.25, phase1: 4.4, phase2: 6.1 },
+    { name: 'gamma', yFrac: 0.86, freq: 0.0210, speed: 2.20, amp: 8,  harmonic: 0.044,  accent: 'muted', width: 1.00, phase1: 5.8, phase2: 8.1 }
   ];
 
   function getPalette() {
@@ -858,8 +858,8 @@
         gold: [184, 107, 26],
         muted: [71, 85, 105],
         baseAlpha: 0.15,
-        boostAlpha: 0.20,
-        synapseAlpha: 0.20
+        boostAlpha: 0.24,
+        synapseAlpha: 0.22
       };
     }
     return {
@@ -867,8 +867,8 @@
       gold: [240, 184, 110],
       muted: [148, 175, 210],
       baseAlpha: 0.15,
-      boostAlpha: 0.24,
-      synapseAlpha: 0.22
+      boostAlpha: 0.30,
+      synapseAlpha: 0.26
     };
   }
 
@@ -887,32 +887,32 @@
     var pal = getPalette();
 
     // Smoothly damp pointer position & arousal energy
-    pointer.x += (pointer.tx - pointer.x) * 0.05;
-    pointer.y += (pointer.ty - pointer.y) * 0.05;
+    pointer.x += (pointer.tx - pointer.x) * 0.09;
+    pointer.y += (pointer.ty - pointer.y) * 0.09;
 
-    if (now - pointer.lastMoveAt > 240) {
-      pointer.targetEnergy *= 0.985;
+    if (now - pointer.lastMoveAt > 180) {
+      pointer.targetEnergy *= 0.965;
     }
-    pointer.energy += (pointer.targetEnergy - pointer.energy) * 0.035;
+    pointer.energy += (pointer.targetEnergy - pointer.energy) * 0.06;
 
-    // Integrate phases continuously so subtle speed changes never whip the waves
-    var speedFactor = 1 + pointer.energy * 0.12;
-    ripplePhase += dt * 0.65;
+    // Integrate phases continuously so speed changes never snap across cycles
+    var speedFactor = 1 + pointer.energy * 0.65;
+    ripplePhase += dt * 6.5;
     for (var p = 0; p < channels.length; p++) {
       channels[p].phase1 += dt * channels[p].speed * speedFactor;
       channels[p].phase2 += dt * channels[p].speed * 0.62;
     }
 
-    // Update subtle EEG state indicator every ~240ms
-    if (readout && now - lastReadoutUpdate > 240) {
+    // Update subtle EEG state indicator every ~180ms
+    if (readout && now - lastReadoutUpdate > 180) {
       lastReadoutUpdate = now;
       var e = pointer.energy;
-      if (e > 0.36) {
-        var hz = (12.4 + e * 3.8).toFixed(1);
+      if (e > 0.38) {
+        var hz = (13.5 + e * 14.5).toFixed(1);
         readout.textContent = 'β · focus · ' + hz + ' Hz';
         pill.setAttribute('data-state', 'active');
       } else {
-        var calmHz = (8.6 + Math.sin(t * 0.4) * 0.6 + e * 2.2).toFixed(1);
+        var calmHz = (8.4 + Math.sin(t * 0.6) * 0.9 + e * 3.2).toFixed(1);
         readout.textContent = 'α · calm · ' + calmHz + ' Hz';
         pill.setAttribute('data-state', 'calm');
       }
@@ -922,7 +922,7 @@
 
     // Prune expired click pulses
     for (var pIdx = pulses.length - 1; pIdx >= 0; pIdx--) {
-      if (now - pulses[pIdx].born > 2800) pulses.splice(pIdx, 1);
+      if (now - pulses[pIdx].born > 1600) pulses.splice(pIdx, 1);
     }
 
     var step = Math.max(6, Math.round(width / 180));
@@ -938,10 +938,10 @@
       // Vertical proximity of cursor to this EEG channel
       var dyCh = pointer.active ? Math.abs(pointer.y - baseY) : 9999;
       var chInfluence = pointer.active ? Math.exp(-(dyCh * dyCh) / (2 * radiusY * radiusY)) : 0;
-      var lineAlpha = pal.baseAlpha + chInfluence * pal.boostAlpha * (0.45 + pointer.energy * 0.45);
+      var lineAlpha = pal.baseAlpha + chInfluence * pal.boostAlpha * (0.45 + pointer.energy * 0.55);
 
       ctx.beginPath();
-      ctx.lineWidth = ch.width + chInfluence * 0.45;
+      ctx.lineWidth = ch.width + chInfluence * 0.7;
       ctx.strokeStyle = rgba(rgb, lineAlpha);
 
       var bestDist = 9999;
@@ -953,28 +953,28 @@
         var localField = gaussX * chInfluence;
 
         // Primary brainwave + subtle secondary harmonic
-        var phaseShift = localField * (dx * 0.0008);
+        var phaseShift = localField * (dx * 0.008);
         var w1 = Math.sin(x * ch.freq + ch.phase1 + phaseShift);
-        var w2 = Math.sin(x * ch.harmonic - ch.phase2) * 0.40;
+        var w2 = Math.sin(x * ch.harmonic - ch.phase2) * 0.42;
 
-        // Subtle cursor-induced cortical ripple
-        var ripple = localField * Math.sin(x * 0.024 - ripplePhase + ch.phase1) * (0.6 + pointer.energy * 1.8);
+        // Cursor-induced high-frequency ripple (Beta/Gamma excitation)
+        var ripple = localField * Math.sin(x * 0.055 - ripplePhase + ch.phase1) * (4 + pointer.energy * 16);
 
-        // Gentle click evoked-potential ring waves
+        // Click evoked-potential ring waves
         var pulseOffset = 0;
         for (var k = 0; k < pulses.length; k++) {
           var pulse = pulses[k];
-          var age = (now - pulse.born) / 2800; // 0..1
+          var age = (now - pulse.born) / 1600; // 0..1
           var ringR = age * pulse.maxRadius;
           var distToPulse = Math.hypot(x - pulse.x, baseY - pulse.y);
           var ringDelta = distToPulse - ringR;
-          var env = Math.exp(-(ringDelta * ringDelta) / 4200) * (1 - age);
-          pulseOffset += Math.sin(ringDelta * 0.045) * env * 4.5;
+          var env = Math.exp(-(ringDelta * ringDelta) / 2600) * (1 - age);
+          pulseOffset += Math.sin(ringDelta * 0.09) * env * 18;
         }
 
-        // Gentle breathing pull toward cursor
-        var attract = localField * ((pointer.y - baseY) * 0.035);
-        var amp = ch.amp * (1 + localField * (0.14 + pointer.energy * 0.16));
+        // Gentle gravitational pull toward cursor
+        var attract = localField * ((pointer.y - baseY) * 0.14);
+        var amp = ch.amp * (1 + localField * (0.65 + pointer.energy * 0.95));
         var y = baseY + (w1 + w2) * amp + ripple + pulseOffset + attract;
 
         if (x === -step) ctx.moveTo(x, y);
