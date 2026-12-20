@@ -6,7 +6,7 @@
 <title>Ryan Weaver — Application Development</title>
 <meta name="description" content="Independent application developer building at the confluence of neuroscience, spatial computing, meditation, and AI.">
 <meta property="og:title" content="Ryan Weaver — Application Development">
-<meta property="og:description" content="Applications at the confluence of neuroscience, spatial computing, meditation, and AI — including Drone Lot Overlays and VR BCI Meditation.">
+<meta property="og:description" content="Applications at the confluence of neuroscience, spatial computing, meditation, and AI — including Drone Lot Overlays, VR BCI Meditation, and more.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://savetheplatypi.github.io/">
 <meta name="twitter:card" content="summary">
@@ -39,7 +39,7 @@
     --bg-glow-1: rgba(79, 209, 197, 0.08);
     --bg-glow-2: rgba(240, 184, 110, 0.06);
     --surface: rgba(14, 21, 32, 0.72);
-    --surface-hover: rgba(20, 30, 46, 0.86);
+    --surface-hover: rgba(20, 30, 46, 0.88);
     --surface-solid: #101824;
     --text: #e9eff7;
     --text-soft: #b6c3d6;
@@ -50,7 +50,11 @@
     --accent-soft: rgba(94, 234, 212, 0.12);
     --accent-2: #f0b86e;
     --accent-2-soft: rgba(240, 184, 110, 0.13);
+    --accent-3: #93c5fd;
+    --accent-3-soft: rgba(147, 197, 253, 0.12);
     --pill-bg: rgba(148, 175, 210, 0.08);
+    --thought-bg: rgba(13, 20, 31, 0.82);
+    --thought-hover-bg: rgba(20, 32, 48, 0.96);
     --shadow: 0 12px 36px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
     --shadow-hover: 0 18px 46px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(94, 234, 212, 0.18);
   }
@@ -71,7 +75,11 @@
     --accent-soft: rgba(13, 148, 136, 0.10);
     --accent-2: #b86b1a;
     --accent-2-soft: rgba(184, 107, 26, 0.10);
+    --accent-3: #2563eb;
+    --accent-3-soft: rgba(37, 99, 235, 0.09);
     --pill-bg: rgba(15, 23, 42, 0.05);
+    --thought-bg: rgba(255, 255, 255, 0.86);
+    --thought-hover-bg: rgba(255, 255, 255, 0.98);
     --shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
     --shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(13, 148, 136, 0.16);
   }
@@ -118,7 +126,7 @@
   .page {
     position: relative;
     z-index: 1;
-    max-width: 920px;
+    max-width: 980px;
     margin: 0 auto;
     padding: 28px 24px 72px;
     min-height: 100vh;
@@ -317,12 +325,13 @@
     flex-shrink: 0;
   }
 
-  /* ── Projects Section ── */
+  /* ── Section Headers ── */
   .section-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 22px;
   }
 
@@ -345,17 +354,29 @@
     background: var(--accent);
   }
 
-  .band-legend {
+  .section-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-family: "JetBrains Mono", monospace;
     font-size: 0.72rem;
     color: var(--muted);
-    letter-spacing: 0.1em;
-    opacity: 0.8;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
   }
 
+  .sync-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.75;
+  }
+
+  /* ── Projects Grid ── */
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
   }
 
@@ -363,7 +384,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 28px;
+    padding: 26px;
     border-radius: 18px;
     border: 1px solid var(--border);
     background: var(--surface);
@@ -413,6 +434,7 @@
     background: var(--accent-soft);
     color: var(--accent);
     border: 1px solid var(--border);
+    flex-shrink: 0;
   }
 
   .project-card.bci .project-icon {
@@ -420,28 +442,34 @@
     color: var(--accent-2);
   }
 
+  .project-card.auto-repo .project-icon {
+    background: var(--accent-3-soft);
+    color: var(--accent-3);
+  }
+
   .project-badge {
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
     color: var(--muted);
     padding: 4px 10px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--pill-bg);
+    white-space: nowrap;
   }
 
   .project-card h3 {
     font-family: "Instrument Serif", Georgia, serif;
     font-weight: 400;
-    font-size: 1.85rem;
+    font-size: 1.8rem;
     line-height: 1.15;
     margin-bottom: 10px;
     color: var(--text);
   }
 
   .project-desc {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     color: var(--text-soft);
     font-weight: 300;
     margin-bottom: 20px;
@@ -458,7 +486,7 @@
 
   .tech-list li {
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     color: var(--muted);
     padding: 3px 9px;
     border-radius: 6px;
@@ -502,6 +530,16 @@
     border-color: rgba(184, 107, 26, 0.36);
   }
 
+  .project-card.auto-repo .btn-primary {
+    background: var(--accent-3-soft);
+    color: var(--accent-3);
+    border-color: rgba(147, 197, 253, 0.38);
+  }
+
+  :root[data-theme="light"] .project-card.auto-repo .btn-primary {
+    border-color: rgba(37, 99, 235, 0.32);
+  }
+
   .btn-primary:hover {
     transform: translateY(-1px);
     filter: brightness(1.08);
@@ -523,6 +561,175 @@
     width: 14px;
     height: 14px;
     flex-shrink: 0;
+  }
+
+  /* ── 3D Brain & Frameworks Section ── */
+  .mind-section {
+    margin-top: 76px;
+  }
+
+  .mind-intro {
+    font-size: 0.96rem;
+    color: var(--text-soft);
+    font-weight: 300;
+    max-width: 60ch;
+    margin-bottom: 24px;
+  }
+
+  .brain-card {
+    position: relative;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .brain-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(430px, 58vh, 560px);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+  }
+
+  .brain-stage.dragging {
+    cursor: grabbing;
+  }
+
+  #brainCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    display: block;
+  }
+
+  .thought-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .thought-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--thought-bg);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    pointer-events: auto;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    will-change: transform, opacity;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  :root[data-theme="light"] .thought-pill {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  }
+
+  .thought-pill .t-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .thought-pill[data-tone="amber"] .t-dot {
+    background: var(--accent-2);
+  }
+
+  .thought-pill[data-tone="blue"] .t-dot {
+    background: var(--accent-3);
+  }
+
+  .thought-pill .t-sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: var(--muted);
+    display: none;
+  }
+
+  .thought-pill:hover,
+  .thought-pill:focus-visible {
+    border-color: var(--accent);
+    background: var(--thought-hover-bg);
+    color: var(--accent);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), 0 0 0 1px var(--accent-soft);
+    z-index: 60 !important;
+  }
+
+  .thought-pill[data-tone="amber"]:hover,
+  .thought-pill[data-tone="amber"]:focus-visible {
+    border-color: var(--accent-2);
+    color: var(--accent-2);
+  }
+
+  .thought-pill[data-tone="blue"]:hover,
+  .thought-pill[data-tone="blue"]:focus-visible {
+    border-color: var(--accent-3);
+    color: var(--accent-3);
+  }
+
+  .thought-pill:hover .t-sub,
+  .thought-pill:focus-visible .t-sub {
+    display: inline;
+  }
+
+  .brain-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.71rem;
+    color: var(--muted);
+  }
+
+  .brain-bar-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brain-reset {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .brain-reset:hover {
+    color: var(--accent);
+    border-color: var(--border-hover);
   }
 
   /* ── Footer ── */
@@ -557,17 +764,14 @@
   }
 
   @media (max-width: 760px) {
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
     .topbar {
       padding-bottom: 36px;
     }
     .hero {
       margin-bottom: 48px;
     }
-    .band-legend {
-      display: none;
+    .mind-section {
+      margin-top: 56px;
     }
   }
 
@@ -580,6 +784,13 @@
     }
     .project-card {
       padding: 22px;
+    }
+    .brain-stage {
+      height: 400px;
+    }
+    .thought-pill {
+      font-size: 0.72rem;
+      padding: 5px 10px;
     }
   }
 
@@ -665,12 +876,15 @@
     <section aria-labelledby="projects-heading">
       <div class="section-head">
         <h2 id="projects-heading">Current Projects</h2>
-        <span class="band-legend" aria-hidden="true">δ · θ · α · β · γ</span>
+        <span class="section-meta" id="repoSyncStatus">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span>Syncing GitHub…</span>
+        </span>
       </div>
 
-      <div class="projects-grid">
-        <!-- Project 1: Drone Lot Overlays -->
-        <article class="project-card">
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Curated Project 1: Drone Lot Overlays -->
+        <article class="project-card" data-repo="drone_lot_overlays">
           <div class="project-meta">
             <div class="project-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -679,7 +893,7 @@
                 <polyline points="3 17.5 12 22 21 17.5"/>
               </svg>
             </div>
-            <span class="project-badge">v1.1 · Windows &amp; macOS</span>
+            <span class="project-badge" id="droneBadge">v1.1 · Windows &amp; macOS</span>
           </div>
 
           <h3>Drone Lot Overlays</h3>
@@ -708,8 +922,8 @@
           </div>
         </article>
 
-        <!-- Project 2: VR BCI Meditation -->
-        <article class="project-card bci">
+        <!-- Curated Project 2: VR BCI Meditation -->
+        <article class="project-card bci" data-pinned="vr-bci-meditation">
           <div class="project-meta">
             <div class="project-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -744,6 +958,28 @@
         </article>
       </div>
     </section>
+
+    <!-- 3D Spinnable Mind / Frameworks Section -->
+    <section class="mind-section" aria-labelledby="mind-heading">
+      <div class="section-head">
+        <h2 id="mind-heading">Frameworks &amp; Mental Models</h2>
+        <span class="section-meta" id="thoughtCount">9 orbiting guides</span>
+      </div>
+      <p class="mind-intro">
+        The contemplative traditions, psychological frameworks, and reference guides circulating in my head — spin the cortex to explore each interactive page.
+      </p>
+
+      <div class="brain-card">
+        <div class="brain-stage" id="brainStage" aria-label="Interactive 3D brain with orbiting guide links. Drag to rotate.">
+          <canvas id="brainCanvas" aria-hidden="true"></canvas>
+          <div class="thought-layer" id="thoughtLayer"></div>
+        </div>
+        <div class="brain-bar">
+          <span class="brain-bar-hint">Drag to spin cortex · Hover a pill to pause · Click to open guide</span>
+          <button class="brain-reset" id="brainReset" type="button">Reset view</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -754,8 +990,11 @@
 
 <script>
 (function () {
-  /* ── Theme Toggle ── */
+  var GITHUB_USER = 'savetheplatypi';
   var root = document.documentElement;
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── Theme Toggle ── */
   var toggleBtn = document.getElementById('themeToggle');
   toggleBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -763,18 +1002,222 @@
     try { localStorage.setItem('stp-theme', next); } catch (e) {}
   });
 
-  /* ── Interactive EEG Brainwave Canvas ── */
+  /* ══════════════════════════════════════════════════════════════
+     1. LIVE GITHUB REPOSITORY AUTO-SYNC
+     ══════════════════════════════════════════════════════════════ */
+  var projectsGrid = document.getElementById('projectsGrid');
+  var repoSyncStatus = document.getElementById('repoSyncStatus');
+  var REPO_CACHE_KEY = 'stp-github-repos-v1';
+  var SKIP_REPOS = {
+    'savetheplatypi.github.io': true,
+    'drone_lot_overlays': true
+  };
+
+  function formatMonthYear(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
+
+  function prettifyRepoTitle(repo) {
+    var desc = (repo.description || '').trim();
+    // If description begins with "Nice Title — rest..." or "Nice Title - rest...", extract the title
+    var emMatch = desc.match(/^([^—–]{2,42})\s+[—–]\s+(.+)$/);
+    if (emMatch) {
+      return { title: emMatch[1].trim(), desc: emMatch[2].trim() };
+    }
+    var pretty = repo.name
+      .replace(/[-_]+/g, ' ')
+      .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    return { title: pretty, desc: desc || 'Open-source repository on GitHub.' };
+  }
+
+  function inferTechTags(repo, cleanDesc) {
+    var tags = [];
+    var seen = {};
+    function add(t) {
+      var clean = String(t || '').trim();
+      if (!clean) return;
+      var key = clean.toLowerCase();
+      if (seen[key] || tags.length >= 5) return;
+      seen[key] = true;
+      tags.push(clean);
+    }
+
+    if (Array.isArray(repo.topics)) {
+      for (var i = 0; i < repo.topics.length; i++) {
+        add(repo.topics[i].replace(/-/g, ' '));
+      }
+    }
+    if (repo.language) add(repo.language);
+
+    // Pull well-known stack keywords if topics are empty
+    var known = [
+      'Three.js', 'React', 'Electron', 'Unreal Engine', 'Unity', 'WebGL', 'WebXR',
+      'OpenXR', 'Python', 'Rust', 'C++', 'Node.js', 'Next.js', 'Vite', 'Tailwind',
+      'FastAPI', 'Shader', 'Xbox Controller'
+    ];
+    var hay = (repo.description || '') + ' ' + (cleanDesc || '');
+    for (var k = 0; k < known.length; k++) {
+      if (hay.toLowerCase().indexOf(known[k].toLowerCase()) !== -1) {
+        add(known[k]);
+      }
+    }
+    if (tags.length === 0) add('Open Source');
+    return tags;
+  }
+
+  function createAutoRepoCard(repo) {
+    var parsed = prettifyRepoTitle(repo);
+    var updated = formatMonthYear(repo.pushed_at || repo.updated_at);
+    var badgeParts = [];
+    if (repo.language) badgeParts.push(repo.language);
+    if (updated) badgeParts.push('Updated ' + updated);
+    if (badgeParts.length === 0) badgeParts.push('GitHub');
+
+    var article = document.createElement('article');
+    article.className = 'project-card auto-repo';
+    article.setAttribute('data-repo', repo.name.toLowerCase());
+
+    var meta = document.createElement('div');
+    meta.className = 'project-meta';
+    meta.innerHTML =
+      '<div class="project-icon" aria-hidden="true">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>' +
+          '<path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>' +
+        '</svg>' +
+      '</div>';
+
+    var badge = document.createElement('span');
+    badge.className = 'project-badge';
+    badge.textContent = badgeParts.join(' · ');
+    meta.appendChild(badge);
+    article.appendChild(meta);
+
+    var h3 = document.createElement('h3');
+    h3.textContent = parsed.title;
+    article.appendChild(h3);
+
+    var p = document.createElement('p');
+    p.className = 'project-desc';
+    p.textContent = parsed.desc;
+    article.appendChild(p);
+
+    var techList = document.createElement('ul');
+    techList.className = 'tech-list';
+    techList.setAttribute('aria-label', 'Technologies used');
+    var tags = inferTechTags(repo, parsed.desc);
+    for (var i = 0; i < tags.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = tags[i];
+      techList.appendChild(li);
+    }
+    article.appendChild(techList);
+
+    var links = document.createElement('div');
+    links.className = 'project-links';
+
+    var ghBtn = document.createElement('a');
+    ghBtn.className = 'btn btn-primary';
+    ghBtn.href = repo.html_url;
+    ghBtn.target = '_blank';
+    ghBtn.rel = 'noopener noreferrer';
+    ghBtn.innerHTML =
+      '<span>GitHub</span>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M7 17L17 7M9 7h8v8"/>' +
+      '</svg>';
+    links.appendChild(ghBtn);
+
+    var liveUrl = (repo.homepage || '').trim();
+    if (!liveUrl && repo.has_pages) {
+      liveUrl = 'https://' + GITHUB_USER + '.github.io/' + repo.name + '/';
+    }
+    if (liveUrl) {
+      var liveBtn = document.createElement('a');
+      liveBtn.className = 'btn btn-ghost';
+      liveBtn.href = liveUrl;
+      liveBtn.target = '_blank';
+      liveBtn.rel = 'noopener noreferrer';
+      liveBtn.textContent = 'Live Site';
+      links.appendChild(liveBtn);
+    }
+
+    article.appendChild(links);
+    return article;
+  }
+
+  function renderSyncedRepos(repos, fromCache) {
+    if (!Array.isArray(repos)) return;
+
+    // Remove previously auto-injected cards before re-rendering
+    var existingAuto = projectsGrid.querySelectorAll('.project-card.auto-repo');
+    for (var r = 0; r < existingAuto.length; r++) {
+      existingAuto[r].remove();
+    }
+
+    var added = 0;
+    for (var i = 0; i < repos.length; i++) {
+      var repo = repos[i];
+      if (!repo || repo.fork || repo.archived || repo.private) continue;
+      var key = String(repo.name || '').toLowerCase();
+      if (SKIP_REPOS[key]) continue;
+      projectsGrid.appendChild(createAutoRepoCard(repo));
+      added++;
+    }
+
+    var totalCards = projectsGrid.querySelectorAll('.project-card').length;
+    if (repoSyncStatus) {
+      repoSyncStatus.innerHTML =
+        '<span class="sync-dot" aria-hidden="true"></span>' +
+        '<span>' + (fromCache ? 'Cached GitHub · ' : 'Live GitHub · ') + totalCards + ' projects</span>';
+    }
+  }
+
+  // Hydrate immediately from cache if available so there's no layout jump, then fetch fresh on every load
+  try {
+    var cached = localStorage.getItem(REPO_CACHE_KEY);
+    if (cached) {
+      renderSyncedRepos(JSON.parse(cached), true);
+    }
+  } catch (e) {}
+
+  fetch('https://api.github.com/users/' + GITHUB_USER + '/repos?per_page=100&sort=pushed', {
+    headers: { 'Accept': 'application/vnd.github+json' },
+    cache: 'no-store'
+  })
+    .then(function (res) {
+      if (!res.ok) throw new Error('GitHub HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (repos) {
+      renderSyncedRepos(repos, false);
+      try { localStorage.setItem(REPO_CACHE_KEY, JSON.stringify(repos)); } catch (e) {}
+    })
+    .catch(function () {
+      if (repoSyncStatus && repoSyncStatus.textContent.indexOf('Syncing') !== -1) {
+        var total = projectsGrid.querySelectorAll('.project-card').length;
+        repoSyncStatus.innerHTML =
+          '<span class="sync-dot" aria-hidden="true"></span>' +
+          '<span>' + total + ' featured projects</span>';
+      }
+    });
+
+  /* ══════════════════════════════════════════════════════════════
+     2. INTERACTIVE EEG BRAINWAVE BACKGROUND
+     ══════════════════════════════════════════════════════════════ */
   var canvas = document.getElementById('eegCanvas');
   var ctx = canvas.getContext('2d');
   var pill = document.getElementById('eegPill');
   var readout = document.getElementById('eegReadout');
-  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var width = 0;
   var height = 0;
   var dpr = 1;
 
-  function resize() {
+  function resizeEeg() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
@@ -782,24 +1225,23 @@
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  resize();
-  window.addEventListener('resize', resize);
+  resizeEeg();
+  window.addEventListener('resize', resizeEeg);
 
-  // Pointer physics (smooth damped neural stimulus)
   var pointer = {
     x: width * 0.5,
     y: height * 0.45,
     tx: width * 0.5,
     ty: height * 0.45,
     active: false,
-    energy: 0,      // 0 = deep calm alpha/theta, 1 = focused beta/gamma
+    energy: 0,
     targetEnergy: 0,
     lastX: 0,
     lastY: 0,
     lastMoveAt: 0
   };
 
-  var pulses = []; // Click evoked-potential ripples
+  var pulses = [];
 
   function onPointerMove(e) {
     var now = performance.now();
@@ -823,7 +1265,7 @@
   }
 
   function onPointerDown(e) {
-    if (e.target && e.target.closest && e.target.closest('a, button')) return;
+    if (e.target && e.target.closest && e.target.closest('a, button, .brain-stage')) return;
     pulses.push({
       x: e.clientX,
       y: e.clientY,
@@ -841,7 +1283,6 @@
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
   document.addEventListener('mouseleave', onPointerLeave, { passive: true });
 
-  // 5 EEG frequency channels (Delta, Theta, Alpha, Beta, Gamma) with continuous integrated phases
   var channels = [
     { name: 'delta', yFrac: 0.16, freq: 0.0042, speed: 0.55, amp: 14, harmonic: 0.009,  accent: 'muted', width: 1.15, phase1: 0.4, phase2: 0.6 },
     { name: 'theta', yFrac: 0.34, freq: 0.0068, speed: 0.85, amp: 13, harmonic: 0.015,  accent: 'teal',  width: 1.30, phase1: 1.7, phase2: 2.4 },
@@ -856,6 +1297,7 @@
       return {
         teal: [13, 148, 136],
         gold: [184, 107, 26],
+        blue: [37, 99, 235],
         muted: [71, 85, 105],
         baseAlpha: 0.15,
         boostAlpha: 0.24,
@@ -865,6 +1307,7 @@
     return {
       teal: [94, 234, 212],
       gold: [240, 184, 110],
+      blue: [147, 197, 253],
       muted: [148, 175, 210],
       baseAlpha: 0.15,
       boostAlpha: 0.30,
@@ -880,13 +1323,12 @@
   var lastReadoutUpdate = 0;
   var ripplePhase = 0;
 
-  function draw(now) {
+  function drawEeg(now) {
     var dt = Math.min(Math.max((now - lastFrameTime) * 0.001, 0), 0.05);
     lastFrameTime = now;
     var t = now * 0.001;
     var pal = getPalette();
 
-    // Smoothly damp pointer position & arousal energy
     pointer.x += (pointer.tx - pointer.x) * 0.09;
     pointer.y += (pointer.ty - pointer.y) * 0.09;
 
@@ -895,7 +1337,6 @@
     }
     pointer.energy += (pointer.targetEnergy - pointer.energy) * 0.06;
 
-    // Integrate phases continuously so speed changes never snap across cycles
     var speedFactor = 1 + pointer.energy * 0.65;
     ripplePhase += dt * 6.5;
     for (var p = 0; p < channels.length; p++) {
@@ -903,7 +1344,6 @@
       channels[p].phase2 += dt * channels[p].speed * 0.62;
     }
 
-    // Update subtle EEG state indicator every ~180ms
     if (readout && now - lastReadoutUpdate > 180) {
       lastReadoutUpdate = now;
       var e = pointer.energy;
@@ -920,7 +1360,6 @@
 
     ctx.clearRect(0, 0, width, height);
 
-    // Prune expired click pulses
     for (var pIdx = pulses.length - 1; pIdx >= 0; pIdx--) {
       if (now - pulses[pIdx].born > 1600) pulses.splice(pIdx, 1);
     }
@@ -935,7 +1374,6 @@
       var baseY = height * ch.yFrac;
       var rgb = pal[ch.accent];
 
-      // Vertical proximity of cursor to this EEG channel
       var dyCh = pointer.active ? Math.abs(pointer.y - baseY) : 9999;
       var chInfluence = pointer.active ? Math.exp(-(dyCh * dyCh) / (2 * radiusY * radiusY)) : 0;
       var lineAlpha = pal.baseAlpha + chInfluence * pal.boostAlpha * (0.45 + pointer.energy * 0.55);
@@ -952,19 +1390,15 @@
         var gaussX = pointer.active ? Math.exp(-(dx * dx) / (2 * radiusX * radiusX)) : 0;
         var localField = gaussX * chInfluence;
 
-        // Primary brainwave + subtle secondary harmonic
         var phaseShift = localField * (dx * 0.008);
         var w1 = Math.sin(x * ch.freq + ch.phase1 + phaseShift);
         var w2 = Math.sin(x * ch.harmonic - ch.phase2) * 0.42;
-
-        // Cursor-induced high-frequency ripple (Beta/Gamma excitation)
         var ripple = localField * Math.sin(x * 0.055 - ripplePhase + ch.phase1) * (4 + pointer.energy * 16);
 
-        // Click evoked-potential ring waves
         var pulseOffset = 0;
         for (var k = 0; k < pulses.length; k++) {
           var pulse = pulses[k];
-          var age = (now - pulse.born) / 1600; // 0..1
+          var age = (now - pulse.born) / 1600;
           var ringR = age * pulse.maxRadius;
           var distToPulse = Math.hypot(x - pulse.x, baseY - pulse.y);
           var ringDelta = distToPulse - ringR;
@@ -972,7 +1406,6 @@
           pulseOffset += Math.sin(ringDelta * 0.09) * env * 18;
         }
 
-        // Gentle gravitational pull toward cursor
         var attract = localField * ((pointer.y - baseY) * 0.14);
         var amp = ch.amp * (1 + localField * (0.65 + pointer.energy * 0.95));
         var y = baseY + (w1 + w2) * amp + ripple + pulseOffset + attract;
@@ -980,7 +1413,6 @@
         if (x === -step) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
 
-        // Capture nearest point on this wave to cursor for delicate synaptic linkage
         if (pointer.active && localField > 0.22) {
           var dCursor = Math.hypot(x - pointer.x, y - pointer.y);
           if (dCursor < bestDist) {
@@ -991,17 +1423,12 @@
       }
 
       ctx.stroke();
-
-      if (bestPt) {
-        synapsePoints.push(bestPt);
-      }
+      if (bestPt) synapsePoints.push(bestPt);
     }
 
-    // Subtle synaptic filaments linking cursor-excited wave nodes
     if (synapsePoints.length > 1) {
       for (var i = 0; i < synapsePoints.length; i++) {
         var a = synapsePoints[i];
-        // Tiny glowing node on the wave
         ctx.beginPath();
         ctx.arc(a.x, a.y, 2.2 + a.strength * 1.4, 0, Math.PI * 2);
         ctx.fillStyle = rgba(a.rgb, pal.synapseAlpha * a.strength * 1.5);
@@ -1021,14 +1448,613 @@
     }
 
     if (!prefersReduced) {
-      requestAnimationFrame(draw);
+      requestAnimationFrame(drawEeg);
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     3. INTERACTIVE 3D SPINNABLE BRAIN WITH ORBITING THOUGHT PILLS
+     ══════════════════════════════════════════════════════════════ */
+  var brainStage = document.getElementById('brainStage');
+  var brainCanvas = document.getElementById('brainCanvas');
+  var bCtx = brainCanvas.getContext('2d');
+  var thoughtLayer = document.getElementById('thoughtLayer');
+  var thoughtCountEl = document.getElementById('thoughtCount');
+  var brainResetBtn = document.getElementById('brainReset');
+
+  var THOUGHT_GUIDES = [
+    { href: 'Chan.html',                              label: 'Chan · Hua Tou',       sub: "Xuyun's Teaching",    tone: 'teal'  },
+    { href: 'Goenka.html',                            label: 'Goenka Vipassana',     sub: 'Reference Guide',     tone: 'teal'  },
+    { href: 'the-mind-illuminated.html',              label: 'The Mind Illuminated', sub: 'Meditation Stages',   tone: 'teal'  },
+    { href: 'mastering-core-teachings.html',          label: 'MCTB',                 sub: 'Core Teachings',      tone: 'teal'  },
+    { href: 'unified-mindfulness.html',               label: 'Unified Mindfulness',  sub: 'Practice System',     tone: 'teal'  },
+    { href: 'an-introduction-to-the-ifs-system.html', label: 'IFS System',           sub: 'Internal Family',     tone: 'amber' },
+    { href: 'IFSPartsMapping.html',                   label: 'Inner Compass',        sub: 'IFS Parts Map',       tone: 'amber' },
+    { href: 'Simulation_Theory.html',                 label: 'Simulation Theory',    sub: 'Reference Guide',     tone: 'blue'  },
+    { href: 'ucla-meditations-mobile.html',           label: 'UCLA Mindful',         sub: 'Guided Audio',        tone: 'amber' }
+  ];
+
+  // Sculpt a parametric 3D anatomical cerebral hemisphere (side = -1 left, +1 right)
+  function sculptHemispherePoint(side, theta, phi) {
+    // Unit sphere point
+    var sinP = Math.sin(phi);
+    var ux = sinP * Math.cos(theta);
+    var uy = Math.cos(phi);
+    var uz = sinP * Math.sin(theta);
+
+    // Flatten medial interhemispheric wall cleanly against longitudinal fissure
+    var lat = ux >= 0 ? ux : ux * 0.16;
+    var x = side * (0.075 + Math.max(-0.02, lat) * 0.56);
+    var y = uy * 0.72;
+    var z = uz * 1.04;
+
+    // Frontal narrowing (anterior z > 0) & occipital gentle taper (posterior z < 0)
+    var frontFactor = z > 0 ? (1 - 0.19 * z * z) : (1 - 0.13 * z * z);
+    x *= frontFactor;
+
+    // Dorsal crown arch (slightly higher in parietal region)
+    if (y > 0) {
+      y += 0.08 * Math.exp(-Math.pow(z + 0.12, 2) * 2.2) * y;
+    }
+
+    // Temporal lobe lateral & inferior swell
+    var tempEnv = Math.exp(-Math.pow((z - 0.05) / 0.46, 2) - Math.pow((y + 0.22) / 0.34, 2));
+    if (ux > 0.15) {
+      x += side * 0.12 * tempEnv * ux;
+      y -= 0.14 * tempEnv * Math.max(0, ux);
+    }
+
+    // Subtle Sylvian fissure crease above temporal lobe
+    var sylvian = Math.exp(-Math.pow((y - 0.04 + z * 0.18) / 0.085, 2)) *
+                  Math.exp(-Math.pow((z - 0.12) / 0.45, 2)) *
+                  Math.max(0, ux);
+    x -= side * 0.055 * sylvian;
+
+    // Tuck inferior occipital surface upward to make room for cerebellum
+    if (z < -0.22 && y < -0.05) {
+      var tuck = Math.min(1, (-z - 0.22) * 1.35) * Math.min(1, (-y - 0.05) * 1.6);
+      y += 0.24 * tuck;
+    }
+
+    // Slight orbital lift under frontal pole
+    if (z > 0.35 && y < -0.1) {
+      y += 0.15 * (z - 0.35) * (-y);
+    }
+
+    // Organic cortical gyri & sulci folding perturbation (strongest on outer cortex)
+    var outerMask = Math.max(0.12, Math.min(1, (ux + 0.25)));
+    var fold =
+      Math.sin(x * 13.5 + y * 9.5 + z * 10.5) * Math.cos(z * 8.2 - y * 7.4) * 0.036 +
+      Math.sin(y * 16.0 - z * 13.0 + x * 9.0) * 0.018;
+
+    x += side * fold * outerMask * 0.85;
+    y += fold * uy * outerMask * 0.75;
+    z += fold * uz * outerMask * 0.75;
+
+    return { x: x, y: y, z: z, fold: fold, side: side, region: 'cortex' };
+  }
+
+  // Sculpt bilateral cerebellum lobe nestled beneath posterior occipital cortex
+  function sculptCerebellumPoint(side, theta, phi) {
+    var sinP = Math.sin(phi);
+    var ux = sinP * Math.cos(theta);
+    var uy = Math.cos(phi);
+    var uz = sinP * Math.sin(theta);
+
+    var folia = Math.sin(uy * 24) * 0.011;
+    var x = side * (0.24 + ux * 0.22) + side * folia;
+    var y = -0.49 + uy * 0.20 + folia * 0.5;
+    var z = -0.58 + uz * 0.26;
+    return { x: x, y: y, z: z, fold: folia, side: side, region: 'cerebellum' };
+  }
+
+  // Build 3D brain geometry once (contours + cortical neural nodes + axon edges + synaptic pulses)
+  var brainSegments = [];
+  var brainNodes = [];
+  var synapseEdges = [];
+  var sparks = [];
+
+  (function buildBrainGeometry() {
+    var sides = [-1, 1];
+
+    // 1. Cortical gyri/sulci ribbon contours per hemisphere
+    for (var sIdx = 0; sIdx < sides.length; sIdx++) {
+      var side = sides[sIdx];
+
+      // Longitudinal curved strips wrapping front-to-back over each hemisphere
+      var latRings = 11;
+      var stepsLong = 34;
+      for (var r = 0; r < latRings; r++) {
+        var tFrac = (r + 0.5) / latRings;
+        var thetaVal = -Math.PI * 0.44 + tFrac * Math.PI * 0.88;
+        var prev = null;
+        for (var j = 0; j <= stepsLong; j++) {
+          var phiVal = 0.14 + (j / stepsLong) * (Math.PI - 0.28);
+          var pt = sculptHemispherePoint(side, thetaVal, phiVal);
+          if (prev) {
+            brainSegments.push({ a: prev, b: pt, kind: 'gyrus', side: side, fold: (prev.fold + pt.fold) * 0.5 });
+          }
+          prev = pt;
+        }
+      }
+
+      // Transverse coronal arcs wrapping over the outer hemisphere
+      var coronalRings = 8;
+      var stepsArc = 22;
+      for (var c = 1; c <= coronalRings; c++) {
+        var phiC = 0.26 + (c / (coronalRings + 1)) * (Math.PI - 0.52);
+        var prevC = null;
+        for (var k = 0; k <= stepsArc; k++) {
+          var thetaC = -Math.PI * 0.48 + (k / stepsArc) * Math.PI * 0.96;
+          var ptC = sculptHemispherePoint(side, thetaC, phiC);
+          if (prevC) {
+            brainSegments.push({ a: prevC, b: ptC, kind: 'coronal', side: side, fold: (prevC.fold + ptC.fold) * 0.5 });
+          }
+          prevC = ptC;
+        }
+      }
+
+      // Cerebellum horizontal folia ribbons
+      var foliaRows = 5;
+      var foliaSteps = 18;
+      for (var f = 1; f <= foliaRows; f++) {
+        var phiF = 0.35 + (f / (foliaRows + 1)) * (Math.PI - 0.7);
+        var prevF = null;
+        for (var m = 0; m <= foliaSteps; m++) {
+          var thF = (m / foliaSteps) * Math.PI * 2;
+          var ptF = sculptCerebellumPoint(side, thF, phiF);
+          if (prevF) {
+            brainSegments.push({ a: prevF, b: ptF, kind: 'cerebellum', side: side, fold: ptF.fold });
+          }
+          prevF = ptF;
+        }
+      }
+
+      // Cortical neuron nodes distributed across outer hemisphere
+      var nodesPerSide = 88;
+      var golden = Math.PI * (3 - Math.sqrt(5));
+      for (var n = 0; n < nodesPerSide; n++) {
+        var yNorm = 1 - ((n + 0.5) / nodesPerSide) * 2;
+        var phiN = Math.acos(Math.max(-0.96, Math.min(0.96, yNorm)));
+        var thetaN = ((n * golden) % Math.PI) - Math.PI * 0.5;
+        var nodePt = sculptHemispherePoint(side, thetaN, phiN);
+        brainNodes.push(nodePt);
+      }
+    }
+
+    // Subtle brainstem contour lines
+    var stemLines = 6;
+    for (var sl = 0; sl < stemLines; sl++) {
+      var ang = (sl / stemLines) * Math.PI * 2;
+      var prevS = null;
+      for (var sj = 0; sj <= 6; sj++) {
+        var frac = sj / 6;
+        var rad = 0.145 * (1 - frac * 0.32);
+        var ptS = {
+          x: Math.cos(ang) * rad,
+          y: -0.45 - frac * 0.42,
+          z: -0.20 - frac * 0.14 + Math.sin(ang) * rad,
+          fold: 0,
+          side: 0,
+          region: 'stem'
+        };
+        if (prevS) {
+          brainSegments.push({ a: prevS, b: ptS, kind: 'stem', side: 0, fold: 0 });
+        }
+        prevS = ptS;
+      }
+    }
+
+    // Connect neighboring cortical neurons into synaptic axon pathways
+    for (var i = 0; i < brainNodes.length; i++) {
+      var ni = brainNodes[i];
+      var linksForNode = 0;
+      for (var j = i + 1; j < brainNodes.length; j++) {
+        var nj = brainNodes[j];
+        var d = Math.hypot(ni.x - nj.x, ni.y - nj.y, ni.z - nj.z);
+        if (d > 0.12 && d < 0.34 && linksForNode < 3) {
+          synapseEdges.push({ a: ni, b: nj, side: ni.side });
+          linksForNode++;
+        }
+      }
+    }
+
+    // Seed glowing synaptic action potentials traveling along edges
+    var sparkCount = Math.min(12, synapseEdges.length);
+    for (var sp = 0; sp < sparkCount; sp++) {
+      sparks.push({
+        edgeIdx: Math.floor((sp / sparkCount) * synapseEdges.length),
+        t: Math.random(),
+        speed: 0.38 + Math.random() * 0.42,
+        tone: sp % 3 === 0 ? 'gold' : 'teal'
+      });
+    }
+  })();
+
+  // Build orbiting thought pills with Fibonacci sphere layout + cortical anchor points
+  var thoughtNodes = [];
+  var hoveredThoughtIdx = -1;
+
+  function rebuildThoughtNodes(items) {
+    thoughtLayer.innerHTML = '';
+    thoughtNodes = [];
+    var total = items.length;
+    var golden = Math.PI * (3 - Math.sqrt(5));
+
+    for (var i = 0; i < total; i++) {
+      var item = items[i];
+      var y = 1 - ((i + 0.5) / total) * 2;
+      var r = Math.sqrt(Math.max(0, 1 - y * y));
+      var theta = i * golden + 0.6;
+
+      var ux = Math.cos(theta) * r;
+      var uy = y;
+      var uz = Math.sin(theta) * r;
+
+      // Orbit shell surrounding the brain
+      var orbitPt = {
+        x: ux * 1.38,
+        y: uy * 0.96,
+        z: uz * 1.48
+      };
+
+      // Corresponding anchor point on the brain cortex
+      var anchorSide = ux >= 0 ? 1 : -1;
+      var anchorPt = {
+        x: anchorSide * (0.14 + Math.abs(ux) * 0.44),
+        y: uy * 0.58,
+        z: uz * 0.84
+      };
+
+      var el = document.createElement('a');
+      el.className = 'thought-pill';
+      el.href = item.href;
+      el.setAttribute('data-tone', item.tone || 'teal');
+      el.innerHTML =
+        '<span class="t-dot" aria-hidden="true"></span>' +
+        '<span class="t-label"></span>' +
+        (item.sub ? '<span class="t-sub"></span>' : '');
+      el.querySelector('.t-label').textContent = item.label;
+      if (item.sub) el.querySelector('.t-sub').textContent = '· ' + item.sub;
+
+      (function (idx, linkEl) {
+        linkEl.addEventListener('pointerenter', function () { hoveredThoughtIdx = idx; });
+        linkEl.addEventListener('pointerleave', function () {
+          if (hoveredThoughtIdx === idx) hoveredThoughtIdx = -1;
+        });
+        linkEl.addEventListener('focus', function () { hoveredThoughtIdx = idx; });
+        linkEl.addEventListener('blur', function () {
+          if (hoveredThoughtIdx === idx) hoveredThoughtIdx = -1;
+        });
+        linkEl.addEventListener('click', function (ev) {
+          if (brainDrag.moved) {
+            ev.preventDefault();
+          }
+        });
+      })(i, el);
+
+      thoughtLayer.appendChild(el);
+      thoughtNodes.push({
+        item: item,
+        el: el,
+        orbit: orbitPt,
+        anchor: anchorPt,
+        tone: item.tone || 'teal'
+      });
+    }
+
+    if (thoughtCountEl) {
+      thoughtCountEl.textContent = total + ' orbiting guides';
+    }
+  }
+
+  rebuildThoughtNodes(THOUGHT_GUIDES);
+
+  // Also check savetheplatypi.github.io repo contents on load to auto-discover any newly added .html pages
+  fetch('https://api.github.com/repos/' + GITHUB_USER + '/' + GITHUB_USER + '.github.io/contents', {
+    headers: { 'Accept': 'application/vnd.github+json' },
+    cache: 'no-store'
+  })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (files) {
+      if (!Array.isArray(files)) return;
+      var known = { 'index.html': true };
+      for (var i = 0; i < THOUGHT_GUIDES.length; i++) {
+        known[THOUGHT_GUIDES[i].href.toLowerCase()] = true;
+      }
+      var extras = [];
+      for (var j = 0; j < files.length; j++) {
+        var f = files[j];
+        if (!f || f.type !== 'file' || !/\.html$/i.test(f.name)) continue;
+        if (known[f.name.toLowerCase()]) continue;
+        var label = f.name
+          .replace(/\.html$/i, '')
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        extras.push({ href: f.name, label: label, sub: 'Guide', tone: 'blue' });
+      }
+      if (extras.length > 0) {
+        rebuildThoughtNodes(THOUGHT_GUIDES.concat(extras));
+      }
+    })
+    .catch(function () {});
+
+  // 3D Brain rotation & drag physics
+  var brainW = 0;
+  var brainH = 0;
+  var brainDpr = 1;
+
+  function resizeBrain() {
+    var rect = brainStage.getBoundingClientRect();
+    brainDpr = Math.min(window.devicePixelRatio || 1, 2);
+    brainW = Math.max(300, rect.width);
+    brainH = Math.max(300, rect.height);
+    brainCanvas.width = Math.floor(brainW * brainDpr);
+    brainCanvas.height = Math.floor(brainH * brainDpr);
+    bCtx.setTransform(brainDpr, 0, 0, brainDpr, 0, 0);
+  }
+  resizeBrain();
+  window.addEventListener('resize', resizeBrain);
+
+  var DEFAULT_ROT_Y = -0.62;
+  var DEFAULT_ROT_X = 0.18;
+
+  var brainRot = {
+    x: DEFAULT_ROT_X,
+    y: DEFAULT_ROT_Y,
+    vx: 0,
+    vy: 0
+  };
+
+  var brainDrag = {
+    active: false,
+    moved: false,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0
+  };
+
+  brainStage.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    brainDrag.active = true;
+    brainDrag.moved = false;
+    brainDrag.startX = e.clientX;
+    brainDrag.startY = e.clientY;
+    brainDrag.lastX = e.clientX;
+    brainDrag.lastY = e.clientY;
+    brainRot.vx = 0;
+    brainRot.vy = 0;
+    brainStage.classList.add('dragging');
+  });
+
+  window.addEventListener('pointermove', function (e) {
+    if (!brainDrag.active) return;
+    var dx = e.clientX - brainDrag.lastX;
+    var dy = e.clientY - brainDrag.lastY;
+    if (Math.hypot(e.clientX - brainDrag.startX, e.clientY - brainDrag.startY) > 6) {
+      brainDrag.moved = true;
+    }
+    brainRot.y += dx * 0.0075;
+    brainRot.x = Math.max(-1.15, Math.min(1.15, brainRot.x + dy * 0.0065));
+    brainRot.vy = dx * 0.0075;
+    brainRot.vx = dy * 0.0065;
+    brainDrag.lastX = e.clientX;
+    brainDrag.lastY = e.clientY;
+  }, { passive: true });
+
+  function endBrainDrag() {
+    if (!brainDrag.active) return;
+    brainDrag.active = false;
+    brainStage.classList.remove('dragging');
+    setTimeout(function () { brainDrag.moved = false; }, 50);
+  }
+
+  window.addEventListener('pointerup', endBrainDrag, { passive: true });
+  window.addEventListener('pointercancel', endBrainDrag, { passive: true });
+
+  if (brainResetBtn) {
+    brainResetBtn.addEventListener('click', function () {
+      brainRot.x = DEFAULT_ROT_X;
+      brainRot.y = DEFAULT_ROT_Y;
+      brainRot.vx = 0;
+      brainRot.vy = 0;
+    });
+  }
+
+  function project3D(pt, cosY, sinY, cosX, sinX, scale, cx, cy, fov) {
+    // Rotate around Y (yaw)
+    var x1 = pt.x * cosY - pt.z * sinY;
+    var z1 = pt.x * sinY + pt.z * cosY;
+    // Rotate around X (pitch)
+    var y2 = pt.y * cosX - z1 * sinX;
+    var z2 = pt.y * sinX + z1 * cosX;
+
+    var persp = fov / (fov - z2);
+    return {
+      sx: cx + x1 * scale * persp,
+      sy: cy - y2 * scale * persp,
+      z: z2,
+      persp: persp
+    };
+  }
+
+  var lastBrainTime = performance.now();
+
+  function drawBrain(now) {
+    var dt = Math.min(Math.max((now - lastBrainTime) * 0.001, 0), 0.05);
+    lastBrainTime = now;
+
+    // Gentle auto-spin when idle (pauses on drag or pill hover)
+    if (!brainDrag.active) {
+      brainRot.y += brainRot.vy;
+      brainRot.x = Math.max(-1.15, Math.min(1.15, brainRot.x + brainRot.vx));
+      brainRot.vy *= 0.93;
+      brainRot.vx *= 0.93;
+      if (!prefersReduced && hoveredThoughtIdx === -1 && Math.abs(brainRot.vy) < 0.002) {
+        brainRot.y += dt * 0.22;
+      }
+    }
+
+    var pal = getPalette();
+    var isLight = root.getAttribute('data-theme') === 'light';
+    var cx = brainW * 0.5;
+    var cy = brainH * 0.52;
+    var scale = Math.min(brainW * 0.31, brainH * 0.37, 175);
+    var fov = 4.2;
+
+    var cosY = Math.cos(brainRot.y);
+    var sinY = Math.sin(brainRot.y);
+    var cosX = Math.cos(brainRot.x);
+    var sinX = Math.sin(brainRot.x);
+
+    bCtx.clearRect(0, 0, brainW, brainH);
+
+    // Subtle radial cortex aura
+    var aura = bCtx.createRadialGradient(cx, cy, scale * 0.08, cx, cy, scale * 1.45);
+    aura.addColorStop(0, rgba(pal.teal, isLight ? 0.09 : 0.11));
+    aura.addColorStop(0.55, rgba(pal.gold, isLight ? 0.04 : 0.05));
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    bCtx.fillStyle = aura;
+    bCtx.fillRect(0, 0, brainW, brainH);
+
+    // Depth-sort & draw cortical segments
+    var renderSegs = [];
+    for (var s = 0; s < brainSegments.length; s++) {
+      var seg = brainSegments[s];
+      var pa = project3D(seg.a, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
+      var pb = project3D(seg.b, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
+      renderSegs.push({
+        pa: pa,
+        pb: pb,
+        z: (pa.z + pb.z) * 0.5,
+        kind: seg.kind,
+        side: seg.side,
+        fold: seg.fold
+      });
+    }
+    renderSegs.sort(function (a, b) { return a.z - b.z; });
+
+    for (var rs = 0; rs < renderSegs.length; rs++) {
+      var item = renderSegs[rs];
+      var depthNorm = Math.max(0, Math.min(1, (item.z + 1.15) / 2.3));
+      var rgb = item.kind === 'cerebellum'
+        ? pal.gold
+        : (item.kind === 'stem' ? pal.muted : (item.side < 0 ? pal.teal : pal.blue));
+
+      var foldLift = item.fold > 0 ? 0.08 : -0.03;
+      var alphaBase = item.kind === 'gyrus' ? 0.12 : (item.kind === 'cerebellum' ? 0.11 : 0.075);
+      var alpha = Math.max(0.03, (alphaBase + depthNorm * (isLight ? 0.34 : 0.38) + foldLift));
+
+      bCtx.beginPath();
+      bCtx.moveTo(item.pa.sx, item.pa.sy);
+      bCtx.lineTo(item.pb.sx, item.pb.sy);
+      bCtx.lineWidth = (item.kind === 'gyrus' ? 0.95 : 0.72) + depthNorm * 0.55;
+      bCtx.strokeStyle = rgba(rgb, alpha);
+      bCtx.stroke();
+    }
+
+    // Draw subtle synaptic axon edges
+    for (var eIdx = 0; eIdx < synapseEdges.length; eIdx++) {
+      var edge = synapseEdges[eIdx];
+      var ea = project3D(edge.a, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
+      var eb = project3D(edge.b, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
+      var ez = (ea.z + eb.z) * 0.5;
+      if (ez < -0.55) continue;
+      var eDepth = Math.max(0, Math.min(1, (ez + 0.55) / 1.7));
+      bCtx.beginPath();
+      bCtx.moveTo(ea.sx, ea.sy);
+      bCtx.lineTo(eb.sx, eb.sy);
+      bCtx.lineWidth = 0.65;
+      bCtx.strokeStyle = rgba(edge.side < 0 ? pal.teal : pal.gold, 0.05 + eDepth * 0.16);
+      bCtx.stroke();
+    }
+
+    // Draw cortical neuron nodes
+    for (var nIdx = 0; nIdx < brainNodes.length; nIdx++) {
+      var bn = brainNodes[nIdx];
+      var pn = project3D(bn, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
+      var nDepth = Math.max(0, Math.min(1, (pn.z + 1.1) / 2.2));
+      var nRgb = bn.side < 0 ? pal.teal : pal.gold;
+      bCtx.beginPath();
+      bCtx.arc(pn.sx, pn.sy, 0.9 + nDepth * 1.45, 0, Math.PI * 2);
+      bCtx.fillStyle = rgba(nRgb, 0.08 + nDepth * 0.44);
+      bCtx.fill();
+    }
+
+    // Animate traveling synaptic action-potential sparks inside the cortex
+    for (var sp = 0; sp < sparks.length; sp++) {
+      var spark = sparks[sp];
+      if (!prefersReduced) {
+        spark.t += dt * spark.speed;
+        if (spark.t >= 1) {
+          spark.t = 0;
+          spark.edgeIdx = (spark.edgeIdx + 17) % synapseEdges.length;
+        }
+      }
+      var sEdge = synapseEdges[spark.edgeIdx];
+      if (!sEdge) continue;
+      var sPt = {
+        x: sEdge.a.x + (sEdge.b.x - sEdge.a.x) * spark.t,
+        y: sEdge.a.y + (sEdge.b.y - sEdge.a.y) * spark.t,
+        z: sEdge.a.z + (sEdge.b.z - sEdge.a.z) * spark.t
+      };
+      var ps = project3D(sPt, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
+      var sDepth = Math.max(0, Math.min(1, (ps.z + 1.0) / 2.0));
+      var sRgb = spark.tone === 'gold' ? pal.gold : pal.teal;
+      bCtx.beginPath();
+      bCtx.arc(ps.sx, ps.sy, 1.8 + sDepth * 2.1, 0, Math.PI * 2);
+      bCtx.fillStyle = rgba(sRgb, 0.28 + sDepth * 0.65);
+      bCtx.fill();
+    }
+
+    // Project orbiting thought pills & draw cortical anchor tethers
+    for (var ti = 0; ti < thoughtNodes.length; ti++) {
+      var tn = thoughtNodes[ti];
+      var pOrbit = project3D(tn.orbit, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
+      var pAnchor = project3D(tn.anchor, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
+      var isHover = (hoveredThoughtIdx === ti);
+
+      // Depth norm: 0 (far back) .. 1 (front)
+      var depth = Math.max(0, Math.min(1, (pOrbit.z + 1.55) / 3.1));
+      var tRgb = tn.tone === 'amber' ? pal.gold : (tn.tone === 'blue' ? pal.blue : pal.teal);
+
+      // Draw tether connecting pill to cortical surface anchor
+      bCtx.beginPath();
+      bCtx.moveTo(pAnchor.sx, pAnchor.sy);
+      bCtx.lineTo(pOrbit.sx, pOrbit.sy);
+      bCtx.lineWidth = isHover ? 1.5 : (0.65 + depth * 0.45);
+      bCtx.strokeStyle = rgba(tRgb, isHover ? 0.78 : (0.08 + depth * 0.28));
+      bCtx.stroke();
+
+      // Anchor dot on cortex
+      bCtx.beginPath();
+      bCtx.arc(pAnchor.sx, pAnchor.sy, isHover ? 3.8 : (1.5 + depth * 1.4), 0, Math.PI * 2);
+      bCtx.fillStyle = rgba(tRgb, isHover ? 0.95 : (0.2 + depth * 0.55));
+      bCtx.fill();
+
+      // Position HTML pill with 3D perspective depth & layering
+      var pillScale = isHover ? 1.06 : (0.76 + depth * 0.30);
+      var pillOpacity = isHover ? 1 : (0.36 + depth * 0.64);
+      var zOrder = pOrbit.z >= 0 ? Math.round(14 + depth * 26) : Math.round(1 + depth * 7);
+
+      tn.el.style.transform =
+        'translate3d(' + pOrbit.sx.toFixed(1) + 'px,' + pOrbit.sy.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + pillScale.toFixed(3) + ')';
+      tn.el.style.opacity = pillOpacity.toFixed(3);
+      tn.el.style.zIndex = String(zOrder);
+    }
+
+    if (!prefersReduced) {
+      requestAnimationFrame(drawBrain);
     }
   }
 
   if (prefersReduced) {
-    draw(performance.now());
+    drawEeg(performance.now());
+    drawBrain(performance.now());
   } else {
-    requestAnimationFrame(draw);
+    requestAnimationFrame(drawEeg);
+    requestAnimationFrame(drawBrain);
   }
 })();
 </script>
