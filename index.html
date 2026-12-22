@@ -376,7 +376,7 @@
   /* ── Projects Grid ── */
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
@@ -442,7 +442,8 @@
     color: var(--accent-2);
   }
 
-  .project-card.auto-repo .project-icon {
+  .project-card.auto-repo .project-icon,
+  .project-card.web-blue .project-icon {
     background: var(--accent-3-soft);
     color: var(--accent-3);
   }
@@ -530,13 +531,15 @@
     border-color: rgba(184, 107, 26, 0.36);
   }
 
-  .project-card.auto-repo .btn-primary {
+  .project-card.auto-repo .btn-primary,
+  .project-card.web-blue .btn-primary {
     background: var(--accent-3-soft);
     color: var(--accent-3);
     border-color: rgba(147, 197, 253, 0.38);
   }
 
-  :root[data-theme="light"] .project-card.auto-repo .btn-primary {
+  :root[data-theme="light"] .project-card.auto-repo .btn-primary,
+  :root[data-theme="light"] .project-card.web-blue .btn-primary {
     border-color: rgba(37, 99, 235, 0.32);
   }
 
@@ -764,6 +767,9 @@
   }
 
   @media (max-width: 760px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
     .topbar {
       padding-bottom: 36px;
     }
@@ -956,6 +962,83 @@
             </a>
           </div>
         </article>
+
+        <!-- Curated Project 3: Inner Compass (IFS Parts Mapper) -->
+        <article class="project-card web-blue" data-pinned="inner-compass">
+          <div class="project-meta">
+            <div class="project-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/>
+              </svg>
+            </div>
+            <span class="project-badge">Web App · Firebase Cloud</span>
+          </div>
+
+          <h3>Inner Compass</h3>
+          <p class="project-desc">
+            Private, interactive Internal Family Systems (IFS) parts-mapping studio built as a zero-build React 18 web app. Integrates Firebase Google Auth and real-time Cloud Firestore multi-collection sync with offline localStorage fallback, touch-enabled SVG relationship mapping, session journaling, and JSON export.
+          </p>
+
+          <ul class="tech-list" aria-label="Technologies used">
+            <li>React 18</li>
+            <li>Firebase Auth</li>
+            <li>Cloud Firestore</li>
+            <li>Interactive SVG</li>
+            <li>Offline Sync</li>
+          </ul>
+
+          <div class="project-links">
+            <a class="btn btn-primary" href="IFSPartsMapping.html" target="_blank" rel="noopener noreferrer">
+              <span>Launch App</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/savetheplatypi/savetheplatypi.github.io/blob/main/IFSPartsMapping.html" target="_blank" rel="noopener noreferrer">
+              <span>Source</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Curated Project 4: UCLA Mindful Player -->
+        <article class="project-card" data-pinned="ucla-mindful">
+          <div class="project-meta">
+            <div class="project-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 14v-2a8 8 0 0 1 16 0v2"/>
+                <rect x="2.5" y="13" width="4" height="7" rx="2"/>
+                <rect x="17.5" y="13" width="4" height="7" rx="2"/>
+              </svg>
+            </div>
+            <span class="project-badge">Web App · Mobile-First</span>
+          </div>
+
+          <h3>UCLA Mindful Player</h3>
+          <p class="project-desc">
+            Distraction-free HTML5 guided meditation player engineered for mobile browsers and VR webviews. Streams 8 UCLA Mindful sessions directly from CloudFront with zero-referrer playback, live animated CSS waveform indicators, custom scrub &amp; volume controls, error recovery, and persistent dark/light themes.
+          </p>
+
+          <ul class="tech-list" aria-label="Technologies used">
+            <li>Vanilla JS</li>
+            <li>HTML5 Audio</li>
+            <li>Mobile-First</li>
+            <li>Zero-Build</li>
+            <li>Dark / Light</li>
+          </ul>
+
+          <div class="project-links">
+            <a class="btn btn-primary" href="ucla-meditations-mobile.html" target="_blank" rel="noopener noreferrer">
+              <span>Open Player</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/savetheplatypi/savetheplatypi.github.io/blob/main/ucla-meditations-mobile.html" target="_blank" rel="noopener noreferrer">
+              <span>Source</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -963,7 +1046,7 @@
     <section class="mind-section" aria-labelledby="mind-heading">
       <div class="section-head">
         <h2 id="mind-heading">Frameworks &amp; Mental Models</h2>
-        <span class="section-meta" id="thoughtCount">9 orbiting guides</span>
+        <span class="section-meta" id="thoughtCount">8 orbiting guides</span>
       </div>
       <p class="mind-intro">
         The contemplative traditions, psychological frameworks, and reference guides circulating in my head — spin the cortex to explore each interactive page.
@@ -1010,7 +1093,8 @@
   var REPO_CACHE_KEY = 'stp-github-repos-v1';
   var SKIP_REPOS = {
     'savetheplatypi.github.io': true,
-    'drone_lot_overlays': true
+    'drone_lot_overlays': true,
+    'sirens-cove': true
   };
 
   function formatMonthYear(iso) {
@@ -1469,10 +1553,15 @@
     { href: 'mastering-core-teachings.html',          label: 'MCTB',                 sub: 'Core Teachings',      tone: 'teal'  },
     { href: 'unified-mindfulness.html',               label: 'Unified Mindfulness',  sub: 'Practice System',     tone: 'teal'  },
     { href: 'an-introduction-to-the-ifs-system.html', label: 'IFS System',           sub: 'Internal Family',     tone: 'amber' },
-    { href: 'IFSPartsMapping.html',                   label: 'Inner Compass',        sub: 'IFS Parts Map',       tone: 'amber' },
     { href: 'Simulation_Theory.html',                 label: 'Simulation Theory',    sub: 'Reference Guide',     tone: 'blue'  },
-    { href: 'ucla-meditations-mobile.html',           label: 'UCLA Mindful',         sub: 'Guided Audio',        tone: 'amber' }
+    { href: 'The%20Singularity.html',                 label: 'The Singularity',      sub: 'Reference Guide',     tone: 'blue'  }
   ];
+
+  var EXCLUDED_GUIDE_FILES = {
+    'index.html': true,
+    'ifspartsmapping.html': true,
+    'ucla-meditations-mobile.html': true
+  };
 
   // Sculpt a parametric 3D anatomical cerebral hemisphere (side = -1 left, +1 right)
   function sculptHemispherePoint(side, theta, phi) {
@@ -1758,9 +1847,12 @@
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (files) {
       if (!Array.isArray(files)) return;
-      var known = { 'index.html': true };
+      var known = {};
+      for (var ex in EXCLUDED_GUIDE_FILES) {
+        if (EXCLUDED_GUIDE_FILES.hasOwnProperty(ex)) known[ex] = true;
+      }
       for (var i = 0; i < THOUGHT_GUIDES.length; i++) {
-        known[THOUGHT_GUIDES[i].href.toLowerCase()] = true;
+        known[decodeURIComponent(THOUGHT_GUIDES[i].href).toLowerCase()] = true;
       }
       var extras = [];
       for (var j = 0; j < files.length; j++) {
@@ -1771,7 +1863,7 @@
           .replace(/\.html$/i, '')
           .replace(/[-_]+/g, ' ')
           .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-        extras.push({ href: f.name, label: label, sub: 'Guide', tone: 'blue' });
+        extras.push({ href: encodeURI(f.name), label: label, sub: 'Guide', tone: 'blue' });
       }
       if (extras.length > 0) {
         rebuildThoughtNodes(THOUGHT_GUIDES.concat(extras));
