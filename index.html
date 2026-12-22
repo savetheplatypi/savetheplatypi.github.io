@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Ryan Weaver</title>
 <meta name="description" content="Building at the confluence of neuroscience, meditation, AI, and VR.">
 <meta property="og:title" content="Ryan Weaver">
@@ -87,10 +87,14 @@
   html {
     scroll-behavior: smooth;
     font-size: 16px;
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
   }
 
   body {
     min-height: 100vh;
+    max-width: 100%;
     background: var(--bg);
     color: var(--text);
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -98,6 +102,8 @@
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
     overflow-x: hidden;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
   }
 
   body::before {
@@ -1514,6 +1520,9 @@
   var GITHUB_USER = 'savetheplatypi';
   var root = document.documentElement;
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Prevent accidental Safari pinch-zoom gestures */
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
 
   /* ── Theme Toggle ── */
   var toggleBtn = document.getElementById('themeToggle');
