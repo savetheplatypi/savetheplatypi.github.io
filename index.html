@@ -812,7 +812,8 @@
   }
 
   .thought-pill:hover,
-  .thought-pill:focus-visible {
+  .thought-pill:focus-visible,
+  .thought-pill.is-selected {
     border-color: var(--accent);
     background: var(--thought-hover-bg);
     color: var(--accent);
@@ -821,19 +822,22 @@
   }
 
   .thought-pill[data-tone="amber"]:hover,
-  .thought-pill[data-tone="amber"]:focus-visible {
+  .thought-pill[data-tone="amber"]:focus-visible,
+  .thought-pill[data-tone="amber"].is-selected {
     border-color: var(--accent-2);
     color: var(--accent-2);
   }
 
   .thought-pill[data-tone="blue"]:hover,
-  .thought-pill[data-tone="blue"]:focus-visible {
+  .thought-pill[data-tone="blue"]:focus-visible,
+  .thought-pill[data-tone="blue"].is-selected {
     border-color: var(--accent-3);
     color: var(--accent-3);
   }
 
   .thought-pill:hover .t-sub,
-  .thought-pill:focus-visible .t-sub {
+  .thought-pill:focus-visible .t-sub,
+  .thought-pill.is-selected .t-sub {
     display: inline;
   }
 
@@ -853,6 +857,11 @@
     z-index: 70;
     opacity: 0;
     transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .thought-preview.visible.is-interactive {
+    pointer-events: auto;
+    cursor: pointer;
   }
 
   :root[data-theme="light"] .thought-preview {
@@ -1496,7 +1505,7 @@
                 <span class="tp-title" id="tpTitle"></span>
                 <span class="tp-sub" id="tpSub"></span>
               </span>
-              <span class="tp-cta">Click pill to open →</span>
+              <span class="tp-cta" id="tpCta">Click pill to open →</span>
             </div>
             <p class="tp-desc" id="tpDesc"></p>
           </div>
@@ -2156,6 +2165,7 @@
   var tpTitle = document.getElementById('tpTitle');
   var tpSub = document.getElementById('tpSub');
   var tpDesc = document.getElementById('tpDesc');
+  var tpCta = document.getElementById('tpCta');
 
   var THOUGHT_GUIDES = [
     {
@@ -2216,10 +2226,10 @@
     }
   ];
 
-  function updateThoughtPreview(idx) {
+  function updateThoughtPreview(idx, isTouchSelection) {
     if (!thoughtPreview) return;
     if (idx < 0 || !thoughtNodes[idx]) {
-      thoughtPreview.classList.remove('visible');
+      thoughtPreview.classList.remove('visible', 'is-interactive');
       return;
     }
     var item = thoughtNodes[idx].item;
@@ -2227,7 +2237,11 @@
     tpTitle.textContent = item.label;
     tpSub.textContent = item.sub ? '· ' + item.sub : '';
     tpDesc.textContent = item.desc || 'Interactive reference guide on savetheplatypi.github.io.';
+    if (tpCta) {
+      tpCta.textContent = isTouchSelection ? 'Tap again to open →' : 'Click pill to open →';
+    }
     thoughtPreview.classList.add('visible');
+    thoughtPreview.classList.toggle('is-interactive', !!isTouchSelection);
   }
 
   var EXCLUDED_GUIDE_FILES = {
@@ -2436,6 +2450,35 @@
   // Build orbiting thought pills with Fibonacci sphere layout + cortical anchor points
   var thoughtNodes = [];
   var hoveredThoughtIdx = -1;
+  var selectedThoughtIdx = -1;
+  var lastPillPointerType = 'mouse';
+
+  function getActiveThoughtIdx() {
+    return hoveredThoughtIdx !== -1 ? hoveredThoughtIdx : selectedThoughtIdx;
+  }
+
+  function selectThought(idx) {
+    selectedThoughtIdx = idx;
+    for (var i = 0; i < thoughtNodes.length; i++) {
+      thoughtNodes[i].el.classList.toggle('is-selected', i === selectedThoughtIdx);
+    }
+    if (selectedThoughtIdx !== -1) {
+      updateThoughtPreview(selectedThoughtIdx, true);
+    } else if (hoveredThoughtIdx !== -1) {
+      updateThoughtPreview(hoveredThoughtIdx, false);
+    } else {
+      updateThoughtPreview(-1, false);
+    }
+  }
+
+  if (thoughtPreview) {
+    thoughtPreview.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    thoughtPreview.addEventListener('click', function () {
+      if (selectedThoughtIdx >= 0 && thoughtNodes[selectedThoughtIdx]) {
+        window.location.href = thoughtNodes[selectedThoughtIdx].item.href;
+      }
+    });
+  }
 
   function rebuildThoughtNodes(items) {
     thoughtLayer.innerHTML = '';
@@ -2480,29 +2523,46 @@
       if (item.sub) el.querySelector('.t-sub').textContent = '· ' + item.sub;
 
       (function (idx, linkEl) {
-        linkEl.addEventListener('pointerenter', function () {
-          hoveredThoughtIdx = idx;
-          updateThoughtPreview(idx);
+        linkEl.addEventListener('pointerdown', function (ev) {
+          lastPillPointerType = ev.pointerType || 'mouse';
         });
-        linkEl.addEventListener('pointerleave', function () {
+        linkEl.addEventListener('pointerenter', function (ev) {
+          if (ev.pointerType && ev.pointerType !== 'mouse') return;
+          hoveredThoughtIdx = idx;
+          updateThoughtPreview(idx, false);
+        });
+        linkEl.addEventListener('pointerleave', function (ev) {
+          if (ev.pointerType && ev.pointerType !== 'mouse') return;
           if (hoveredThoughtIdx === idx) {
             hoveredThoughtIdx = -1;
-            updateThoughtPreview(-1);
+            if (selectedThoughtIdx !== -1) updateThoughtPreview(selectedThoughtIdx, true);
+            else updateThoughtPreview(-1, false);
           }
         });
         linkEl.addEventListener('focus', function () {
+          if (lastPillPointerType !== 'mouse') return;
           hoveredThoughtIdx = idx;
-          updateThoughtPreview(idx);
+          updateThoughtPreview(idx, false);
         });
         linkEl.addEventListener('blur', function () {
           if (hoveredThoughtIdx === idx) {
             hoveredThoughtIdx = -1;
-            updateThoughtPreview(-1);
+            if (selectedThoughtIdx !== -1) updateThoughtPreview(selectedThoughtIdx, true);
+            else updateThoughtPreview(-1, false);
           }
         });
         linkEl.addEventListener('click', function (ev) {
           if (brainDrag.moved) {
             ev.preventDefault();
+            return;
+          }
+          var isTouch = lastPillPointerType !== 'mouse' ||
+            (window.matchMedia && window.matchMedia('(hover: none)').matches);
+          if (isTouch) {
+            if (selectedThoughtIdx !== idx) {
+              ev.preventDefault();
+              selectThought(idx);
+            }
           }
         });
       })(i, el);
@@ -2618,6 +2678,9 @@
 
   brainStage.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (selectedThoughtIdx !== -1 && (!e.target || !e.target.closest || !e.target.closest('.thought-pill, .thought-preview'))) {
+      selectThought(-1);
+    }
     activePointers[e.pointerId] = { x: e.clientX, y: e.clientY };
     var count = Object.keys(activePointers).length;
 
@@ -2666,6 +2729,7 @@
     var dy = Math.max(-60, Math.min(60, e.clientY - brainDrag.lastY));
     if (Math.hypot(e.clientX - brainDrag.startX, e.clientY - brainDrag.startY) > 6) {
       brainDrag.moved = true;
+      if (selectedThoughtIdx !== -1) selectThought(-1);
     }
     brainRot.y += dx * 0.0075;
     brainRot.x = Math.max(-1.15, Math.min(1.15, brainRot.x + dy * 0.0065));
@@ -2751,7 +2815,7 @@
       brainRot.x = Math.max(-1.15, Math.min(1.15, brainRot.x + brainRot.vx));
       brainRot.vy *= 0.93;
       brainRot.vx *= 0.93;
-      if (!prefersReduced && hoveredThoughtIdx === -1 && Math.abs(brainRot.vy) < 0.002) {
+      if (!prefersReduced && getActiveThoughtIdx() === -1 && Math.abs(brainRot.vy) < 0.002) {
         brainRot.y += dt * 0.22;
       }
     }
@@ -2873,7 +2937,7 @@
       var tn = thoughtNodes[ti];
       var pOrbit = project3D(tn.orbit, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
       var pAnchor = project3D(tn.anchor, cosY, sinY, cosX, sinX, scale, cx, cy, fov);
-      var isHover = (hoveredThoughtIdx === ti);
+      var isHover = (getActiveThoughtIdx() === ti);
 
       // Depth norm: 0 (far back) .. 1 (front)
       var depth = Math.max(0, Math.min(1, (pOrbit.z + 1.55) / 3.1));
