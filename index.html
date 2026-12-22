@@ -1502,7 +1502,7 @@
           </div>
         </div>
         <div class="brain-bar">
-          <span class="brain-bar-hint">Drag to spin cortex · Hover a pill to read &amp; pause · Click to open guide</span>
+          <span class="brain-bar-hint">Drag to spin · Pinch or scroll to zoom · Hover a pill to read</span>
           <button class="brain-reset" id="brainReset" type="button">Reset view</button>
         </div>
       </div>
@@ -2575,6 +2575,13 @@
 
   var DEFAULT_ROT_Y = -0.62;
   var DEFAULT_ROT_X = 0.18;
+  var DEFAULT_ZOOM = 1.0;
+  var MIN_ZOOM = 0.65;
+  var MAX_ZOOM = 1.85;
+
+  function clampZoom(z) {
+    return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z));
+  }
 
   var brainRot = {
     x: DEFAULT_ROT_X,
@@ -2583,8 +2590,17 @@
     vy: 0
   };
 
+  var brainZoom = {
+    current: DEFAULT_ZOOM,
+    target: DEFAULT_ZOOM
+  };
+
+  var activePointers = {};
   var brainDrag = {
     active: false,
+    pinching: false,
+    pointerId: null,
+    pinchDist: 0,
     moved: false,
     startX: 0,
     startY: 0,
@@ -2592,23 +2608,62 @@
     lastY: 0
   };
 
+  function getPinchDistance() {
+    var keys = Object.keys(activePointers);
+    if (keys.length < 2) return 0;
+    var p1 = activePointers[keys[0]];
+    var p2 = activePointers[keys[1]];
+    return Math.hypot(p1.x - p2.x, p1.y - p2.y);
+  }
+
   brainStage.addEventListener('pointerdown', function (e) {
-    if (e.button !== undefined && e.button !== 0) return;
-    brainDrag.active = true;
-    brainDrag.moved = false;
-    brainDrag.startX = e.clientX;
-    brainDrag.startY = e.clientY;
-    brainDrag.lastX = e.clientX;
-    brainDrag.lastY = e.clientY;
-    brainRot.vx = 0;
-    brainRot.vy = 0;
-    brainStage.classList.add('dragging');
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    activePointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var count = Object.keys(activePointers).length;
+
+    if (count === 1) {
+      brainDrag.active = true;
+      brainDrag.pinching = false;
+      brainDrag.pointerId = e.pointerId;
+      brainDrag.moved = false;
+      brainDrag.startX = e.clientX;
+      brainDrag.startY = e.clientY;
+      brainDrag.lastX = e.clientX;
+      brainDrag.lastY = e.clientY;
+      brainRot.vx = 0;
+      brainRot.vy = 0;
+      brainStage.classList.add('dragging');
+    } else if (count >= 2) {
+      brainDrag.pinching = true;
+      brainDrag.active = false;
+      brainDrag.pointerId = null;
+      brainDrag.moved = true;
+      brainDrag.pinchDist = getPinchDistance();
+      brainRot.vx = 0;
+      brainRot.vy = 0;
+      brainStage.classList.remove('dragging');
+    }
   });
 
   window.addEventListener('pointermove', function (e) {
-    if (!brainDrag.active) return;
-    var dx = e.clientX - brainDrag.lastX;
-    var dy = e.clientY - brainDrag.lastY;
+    if (!activePointers[e.pointerId]) return;
+    activePointers[e.pointerId].x = e.clientX;
+    activePointers[e.pointerId].y = e.clientY;
+
+    if (brainDrag.pinching) {
+      var nextDist = getPinchDistance();
+      if (brainDrag.pinchDist > 8 && nextDist > 8) {
+        brainZoom.target = clampZoom(brainZoom.target * (nextDist / brainDrag.pinchDist));
+        brainDrag.pinchDist = nextDist;
+      }
+      brainRot.vx = 0;
+      brainRot.vy = 0;
+      return;
+    }
+
+    if (!brainDrag.active || e.pointerId !== brainDrag.pointerId) return;
+    var dx = Math.max(-60, Math.min(60, e.clientX - brainDrag.lastX));
+    var dy = Math.max(-60, Math.min(60, e.clientY - brainDrag.lastY));
     if (Math.hypot(e.clientX - brainDrag.startX, e.clientY - brainDrag.startY) > 6) {
       brainDrag.moved = true;
     }
@@ -2620,15 +2675,41 @@
     brainDrag.lastY = e.clientY;
   }, { passive: true });
 
-  function endBrainDrag() {
-    if (!brainDrag.active) return;
+  function endBrainPointer(e) {
+    if (!activePointers[e.pointerId]) return;
+    delete activePointers[e.pointerId];
+    var keys = Object.keys(activePointers);
+
+    if (keys.length >= 2) {
+      brainDrag.pinchDist = getPinchDistance();
+      return;
+    }
+    if (keys.length === 1 && brainDrag.pinching) {
+      // Wait for both pinch fingers to lift before allowing spin again
+      brainRot.vx = 0;
+      brainRot.vy = 0;
+      return;
+    }
+
     brainDrag.active = false;
+    brainDrag.pinching = false;
+    brainDrag.pointerId = null;
     brainStage.classList.remove('dragging');
     setTimeout(function () { brainDrag.moved = false; }, 50);
   }
 
-  window.addEventListener('pointerup', endBrainDrag, { passive: true });
-  window.addEventListener('pointercancel', endBrainDrag, { passive: true });
+  window.addEventListener('pointerup', endBrainPointer, { passive: true });
+  window.addEventListener('pointercancel', endBrainPointer, { passive: true });
+
+  // Desktop mouse wheel / trackpad zoom over the 3D brain
+  brainStage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 20;
+    else if (e.deltaMode === 2) dy *= 120;
+    dy = Math.max(-140, Math.min(140, dy));
+    brainZoom.target = clampZoom(brainZoom.target * Math.exp(-dy * 0.0014));
+  }, { passive: false });
 
   if (brainResetBtn) {
     brainResetBtn.addEventListener('click', function () {
@@ -2636,6 +2717,7 @@
       brainRot.y = DEFAULT_ROT_Y;
       brainRot.vx = 0;
       brainRot.vy = 0;
+      brainZoom.target = DEFAULT_ZOOM;
     });
   }
 
@@ -2662,8 +2744,9 @@
     var dt = Math.min(Math.max((now - lastBrainTime) * 0.001, 0), 0.05);
     lastBrainTime = now;
 
-    // Gentle auto-spin when idle (pauses on drag or pill hover)
-    if (!brainDrag.active) {
+    // Smooth zoom damping & gentle auto-spin when idle (pauses on drag, pinch, or pill hover)
+    brainZoom.current += (brainZoom.target - brainZoom.current) * 0.16;
+    if (!brainDrag.active && !brainDrag.pinching) {
       brainRot.y += brainRot.vy;
       brainRot.x = Math.max(-1.15, Math.min(1.15, brainRot.x + brainRot.vx));
       brainRot.vy *= 0.93;
@@ -2677,7 +2760,7 @@
     var isLight = root.getAttribute('data-theme') === 'light';
     var cx = brainW * 0.5;
     var cy = brainH * 0.47;
-    var scale = Math.min(brainW * 0.31, brainH * 0.37, 175);
+    var scale = Math.min(brainW * 0.31, brainH * 0.37, 175) * brainZoom.current;
     var fov = 4.2;
 
     var cosY = Math.cos(brainRot.y);
