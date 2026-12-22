@@ -1569,12 +1569,21 @@
       return first.getBoundingClientRect().width + gap;
     }
 
-    function scrollToIdx(idx) {
+    function getMaxIdx() {
       var cards = track.querySelectorAll('.project-card');
-      var perView = getPerView();
-      var maxIdx = Math.max(0, cards.length - perView);
-      var clamped = Math.max(0, Math.min(maxIdx, idx));
-      track.scrollTo({ left: clamped * getStepPx(), behavior: 'smooth' });
+      return Math.max(0, cards.length - getPerView());
+    }
+
+    function scrollToIdx(idx) {
+      var maxIdx = getMaxIdx();
+      var target = idx;
+      if (maxIdx > 0) {
+        if (target > maxIdx) target = 0;
+        else if (target < 0) target = maxIdx;
+      } else {
+        target = 0;
+      }
+      track.scrollTo({ left: target * getStepPx(), behavior: 'smooth' });
     }
 
     function syncState() {
@@ -1611,8 +1620,8 @@
       for (var d = 0; d < dots.length; d++) {
         dots[d].setAttribute('aria-current', d === currentIdx ? 'true' : 'false');
       }
-      prevBtn.disabled = currentIdx <= 0;
-      nextBtn.disabled = currentIdx >= maxIdx;
+      prevBtn.disabled = false;
+      nextBtn.disabled = false;
 
       if (counterEl) {
         if (perView === 1) {
@@ -1635,8 +1644,34 @@
       });
     }, { passive: true });
 
+    // Touch wrap-around when flicking past the last (or first) project on mobile
+    var touchWrap = { active: false, startX: 0, startY: 0, startIdx: 0 };
+
+    track.addEventListener('touchstart', function (e) {
+      if (!track.classList.contains('is-scrollable') || !e.touches || e.touches.length !== 1) return;
+      touchWrap.active = true;
+      touchWrap.startX = e.touches[0].clientX;
+      touchWrap.startY = e.touches[0].clientY;
+      touchWrap.startIdx = currentIdx;
+    }, { passive: true });
+
+    track.addEventListener('touchend', function (e) {
+      if (!touchWrap.active || !e.changedTouches || !e.changedTouches.length) return;
+      touchWrap.active = false;
+      var dx = e.changedTouches[0].clientX - touchWrap.startX;
+      var dy = e.changedTouches[0].clientY - touchWrap.startY;
+      if (Math.abs(dx) < 34 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+      var maxIdx = getMaxIdx();
+      if (maxIdx <= 0) return;
+      if (touchWrap.startIdx >= maxIdx && dx < -34) {
+        scrollToIdx(0);
+      } else if (touchWrap.startIdx <= 0 && dx > 34) {
+        scrollToIdx(maxIdx);
+      }
+    }, { passive: true });
+
     // Mouse click-and-drag horizontal scrolling on desktop when > perView cards
-    var drag = { active: false, moved: false, startX: 0, startScroll: 0 };
+    var drag = { active: false, moved: false, startX: 0, lastX: 0, startScroll: 0, startIdx: 0 };
 
     track.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -1645,12 +1680,15 @@
       drag.active = true;
       drag.moved = false;
       drag.startX = e.clientX;
+      drag.lastX = e.clientX;
       drag.startScroll = track.scrollLeft;
+      drag.startIdx = currentIdx;
       track.classList.add('is-dragging');
     });
 
     window.addEventListener('pointermove', function (e) {
       if (!drag.active) return;
+      drag.lastX = e.clientX;
       var dx = e.clientX - drag.startX;
       if (Math.abs(dx) > 6) drag.moved = true;
       track.scrollLeft = drag.startScroll - dx;
@@ -1661,9 +1699,17 @@
       drag.active = false;
       track.classList.remove('is-dragging');
       if (drag.moved) {
-        var step = getStepPx();
-        var nearest = step > 0 ? Math.round(track.scrollLeft / step) : 0;
-        scrollToIdx(nearest);
+        var dx = drag.lastX - drag.startX;
+        var maxIdx = getMaxIdx();
+        if (drag.startIdx >= maxIdx && dx < -38) {
+          scrollToIdx(0);
+        } else if (drag.startIdx <= 0 && dx > 38) {
+          scrollToIdx(maxIdx);
+        } else {
+          var step = getStepPx();
+          var nearest = step > 0 ? Math.round(track.scrollLeft / step) : 0;
+          scrollToIdx(nearest);
+        }
         setTimeout(function () { drag.moved = false; }, 50);
       }
     }
@@ -2777,11 +2823,23 @@
 
   if (brainResetBtn) {
     brainResetBtn.addEventListener('click', function () {
+      hoveredThoughtIdx = -1;
+      selectThought(-1);
+      activePointers = {};
+      brainDrag.active = false;
+      brainDrag.pinching = false;
+      brainDrag.pointerId = null;
+      brainDrag.moved = false;
+      brainStage.classList.remove('dragging');
       brainRot.x = DEFAULT_ROT_X;
       brainRot.y = DEFAULT_ROT_Y;
       brainRot.vx = 0;
       brainRot.vy = 0;
       brainZoom.target = DEFAULT_ZOOM;
+      brainZoom.current = DEFAULT_ZOOM;
+      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.thought-pill')) {
+        document.activeElement.blur();
+      }
     });
   }
 
