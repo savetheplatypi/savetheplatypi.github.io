@@ -204,10 +204,10 @@
 
   .socials {
     display: grid;
-    grid-template-columns: repeat(18, 40px);
+    grid-template-columns: repeat(18, minmax(0, 1fr));
     gap: 8px;
     list-style: none;
-    width: fit-content;
+    width: 100%;
   }
 
   .socials li {
@@ -216,8 +216,8 @@
 
   .socials a {
     position: relative;
-    width: 40px;
-    height: 40px;
+    width: 100%;
+    aspect-ratio: 1;
     display: grid;
     place-items: center;
     border-radius: 12px;
@@ -268,8 +268,10 @@
   }
 
   .socials svg {
-    width: 17px;
-    height: 17px;
+    width: 43%;
+    height: 43%;
+    max-width: 22px;
+    max-height: 22px;
     fill: currentColor;
     flex-shrink: 0;
   }
@@ -373,15 +375,122 @@
     opacity: 0.75;
   }
 
-  /* ── Projects Grid ── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+  /* ── Projects Horizontal Carousel (3 on desktop, 2 on tablet, 1 on mobile) ── */
+  .projects-carousel {
+    position: relative;
   }
 
-  .projects-grid.cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .projects-track {
+    --per-view: 3;
+    --gap: 20px;
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+    padding: 6px 2px 14px;
+    margin: -6px -2px -14px;
+  }
+
+  .projects-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .projects-track.is-scrollable {
+    cursor: grab;
+  }
+
+  .projects-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .projects-track .project-card {
+    flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .carousel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .carousel-nav[hidden] {
+    display: none;
+  }
+
+  .carousel-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: 0;
+    padding: 0;
+    background: var(--border);
+    cursor: pointer;
+    transition: width 0.22s ease, background-color 0.22s ease, opacity 0.22s ease;
+  }
+
+  .carousel-dot[aria-current="true"] {
+    width: 22px;
+    background: var(--accent);
+  }
+
+  .carousel-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .carousel-counter {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-right: 4px;
+  }
+
+  .carousel-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    color: var(--text-soft);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .carousel-arrow:hover:not(:disabled) {
+    color: var(--accent);
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+
+  .carousel-arrow:disabled {
+    opacity: 0.32;
+    cursor: default;
   }
 
   .video-embed {
@@ -879,19 +988,16 @@
 
   @media (max-width: 920px) {
     .socials {
-      grid-template-columns: repeat(9, 40px);
+      grid-template-columns: repeat(9, minmax(0, 1fr));
       gap: 9px;
     }
-    .projects-grid.cols-3 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .projects-track {
+      --per-view: 2;
+      --gap: 18px;
     }
   }
 
   @media (max-width: 760px) {
-    .projects-grid,
-    .projects-grid.cols-3 {
-      grid-template-columns: 1fr;
-    }
     .hero {
       margin-bottom: 44px;
     }
@@ -900,9 +1006,24 @@
     }
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 640px) {
     .socials {
-      grid-template-columns: repeat(6, 40px);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .projects-track {
+      --per-view: 1;
+      --gap: 14px;
+    }
+    .project-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .tab-btn {
+      justify-content: center;
+      padding: 8px 10px;
+      letter-spacing: 0.08em;
     }
   }
 
@@ -1067,7 +1188,8 @@
 
       <!-- Tab Panel 1: Current Projects -->
       <div class="tab-panel" id="panelCurrent" role="tabpanel" aria-labelledby="tabCurrent">
-        <div class="projects-grid cols-3" id="projectsGrid">
+        <div class="projects-carousel" data-carousel="current">
+          <div class="projects-track" id="projectsGrid">
           <!-- Curated Project 1: VR BCI Meditation -->
           <article class="project-card bci" data-pinned="vr-bci-meditation">
             <div class="project-meta">
@@ -1179,12 +1301,26 @@
               </a>
             </div>
           </article>
+          </div>
+          <div class="carousel-nav" hidden>
+            <div class="carousel-dots" role="tablist" aria-label="Current projects pages"></div>
+            <div class="carousel-controls">
+              <span class="carousel-counter"></span>
+              <button class="carousel-arrow" data-dir="-1" type="button" aria-label="Previous project">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button class="carousel-arrow" data-dir="1" type="button" aria-label="Next project">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Tab Panel 2: Past Projects -->
       <div class="tab-panel" id="panelPast" role="tabpanel" aria-labelledby="tabPast" hidden>
-        <div class="projects-grid cols-3" id="pastProjectsGrid">
+        <div class="projects-carousel" data-carousel="past">
+          <div class="projects-track" id="pastProjectsGrid">
           <!-- Past Project 1: TEDxBigSky Talk -->
           <article class="project-card web-blue" data-pinned="tedx-technoboost">
             <div class="project-meta">
@@ -1316,6 +1452,19 @@
               </a>
             </div>
           </article>
+          </div>
+          <div class="carousel-nav" hidden>
+            <div class="carousel-dots" role="tablist" aria-label="Past projects pages"></div>
+            <div class="carousel-controls">
+              <span class="carousel-counter"></span>
+              <button class="carousel-arrow" data-dir="-1" type="button" aria-label="Previous past project">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button class="carousel-arrow" data-dir="1" type="button" aria-label="Next past project">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1375,8 +1524,148 @@
   });
 
   /* ══════════════════════════════════════════════════════════════
-     0. PROJECT TABS (CURRENT / PAST) + LAZY TRAILER EMBED
+     0. PROJECT CAROUSELS (1 ON MOBILE, 3 ON DESKTOP) & TABS
      ══════════════════════════════════════════════════════════════ */
+  function setupProjectCarousel(carouselEl) {
+    var track = carouselEl.querySelector('.projects-track');
+    var nav = carouselEl.querySelector('.carousel-nav');
+    var dotsWrap = carouselEl.querySelector('.carousel-dots');
+    var counterEl = carouselEl.querySelector('.carousel-counter');
+    var prevBtn = carouselEl.querySelector('.carousel-arrow[data-dir="-1"]');
+    var nextBtn = carouselEl.querySelector('.carousel-arrow[data-dir="1"]');
+
+    var dots = [];
+    var currentIdx = 0;
+    var lastMaxIdx = -1;
+    var scrollRaf = 0;
+
+    function getPerView() {
+      var v = parseInt(getComputedStyle(track).getPropertyValue('--per-view'), 10);
+      return (v && v > 0) ? v : 3;
+    }
+
+    function getStepPx() {
+      var first = track.querySelector('.project-card');
+      if (!first) return track.clientWidth || 1;
+      var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 20;
+      return first.getBoundingClientRect().width + gap;
+    }
+
+    function scrollToIdx(idx) {
+      var cards = track.querySelectorAll('.project-card');
+      var perView = getPerView();
+      var maxIdx = Math.max(0, cards.length - perView);
+      var clamped = Math.max(0, Math.min(maxIdx, idx));
+      track.scrollTo({ left: clamped * getStepPx(), behavior: 'smooth' });
+    }
+
+    function syncState() {
+      var cards = track.querySelectorAll('.project-card');
+      var total = cards.length;
+      var perView = getPerView();
+      var maxIdx = Math.max(0, total - perView);
+      var scrollable = maxIdx > 0;
+
+      track.classList.toggle('is-scrollable', scrollable);
+      nav.hidden = !scrollable;
+      if (!scrollable) return;
+
+      if (maxIdx !== lastMaxIdx) {
+        lastMaxIdx = maxIdx;
+        dotsWrap.innerHTML = '';
+        dots = [];
+        for (var i = 0; i <= maxIdx; i++) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot';
+          dot.setAttribute('aria-label', 'Show project ' + (i + 1));
+          (function (targetIdx) {
+            dot.addEventListener('click', function () { scrollToIdx(targetIdx); });
+          })(i);
+          dotsWrap.appendChild(dot);
+          dots.push(dot);
+        }
+      }
+
+      var step = getStepPx();
+      currentIdx = step > 0 ? Math.max(0, Math.min(maxIdx, Math.round(track.scrollLeft / step))) : 0;
+
+      for (var d = 0; d < dots.length; d++) {
+        dots[d].setAttribute('aria-current', d === currentIdx ? 'true' : 'false');
+      }
+      prevBtn.disabled = currentIdx <= 0;
+      nextBtn.disabled = currentIdx >= maxIdx;
+
+      if (counterEl) {
+        if (perView === 1) {
+          counterEl.textContent = (currentIdx + 1) + ' / ' + total;
+        } else {
+          var endNum = Math.min(total, currentIdx + perView);
+          counterEl.textContent = (currentIdx + 1) + '–' + endNum + ' of ' + total;
+        }
+      }
+    }
+
+    prevBtn.addEventListener('click', function () { scrollToIdx(currentIdx - 1); });
+    nextBtn.addEventListener('click', function () { scrollToIdx(currentIdx + 1); });
+
+    track.addEventListener('scroll', function () {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function () {
+        scrollRaf = 0;
+        syncState();
+      });
+    }, { passive: true });
+
+    // Mouse click-and-drag horizontal scrolling on desktop when > perView cards
+    var drag = { active: false, moved: false, startX: 0, startScroll: 0 };
+
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (!track.classList.contains('is-scrollable')) return;
+      if (e.target && e.target.closest && e.target.closest('a, button, iframe')) return;
+      drag.active = true;
+      drag.moved = false;
+      drag.startX = e.clientX;
+      drag.startScroll = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', function (e) {
+      if (!drag.active) return;
+      var dx = e.clientX - drag.startX;
+      if (Math.abs(dx) > 6) drag.moved = true;
+      track.scrollLeft = drag.startScroll - dx;
+    }, { passive: true });
+
+    function endTrackDrag() {
+      if (!drag.active) return;
+      drag.active = false;
+      track.classList.remove('is-dragging');
+      if (drag.moved) {
+        var step = getStepPx();
+        var nearest = step > 0 ? Math.round(track.scrollLeft / step) : 0;
+        scrollToIdx(nearest);
+        setTimeout(function () { drag.moved = false; }, 50);
+      }
+    }
+
+    window.addEventListener('pointerup', endTrackDrag, { passive: true });
+    window.addEventListener('pointercancel', endTrackDrag, { passive: true });
+
+    track.addEventListener('click', function (e) {
+      if (drag.moved) e.preventDefault();
+    }, true);
+
+    window.addEventListener('resize', syncState);
+    syncState();
+
+    return { refresh: syncState };
+  }
+
+  var currentCarousel = setupProjectCarousel(document.querySelector('[data-carousel="current"]'));
+  var pastCarousel = setupProjectCarousel(document.querySelector('[data-carousel="past"]'));
+
   var tabCurrent = document.getElementById('tabCurrent');
   var tabPast = document.getElementById('tabPast');
   var panelCurrent = document.getElementById('panelCurrent');
@@ -1400,6 +1689,11 @@
         frame.removeAttribute('src');
       }
     }
+
+    requestAnimationFrame(function () {
+      if (isCurrent) currentCarousel.refresh();
+      else pastCarousel.refresh();
+    });
   }
 
   tabCurrent.addEventListener('click', function () { setProjectTab('current'); });
@@ -1573,8 +1867,8 @@
     }
 
     var totalCards = projectsGrid.querySelectorAll('.project-card').length;
-    projectsGrid.classList.toggle('cols-3', totalCards === 3);
     if (currentCountEl) currentCountEl.textContent = String(totalCards);
+    currentCarousel.refresh();
     if (repoSyncStatus) {
       repoSyncStatus.innerHTML =
         '<span class="sync-dot" aria-hidden="true"></span>' +
@@ -1669,7 +1963,7 @@
   }
 
   function onPointerDown(e) {
-    if (e.target && e.target.closest && e.target.closest('a, button, .brain-stage')) return;
+    if (e.target && e.target.closest && e.target.closest('a, button, .brain-stage, .projects-track')) return;
     pulses.push({
       x: e.clientX,
       y: e.clientY,
