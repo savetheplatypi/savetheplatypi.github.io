@@ -699,6 +699,94 @@
     display: inline;
   }
 
+  .thought-preview {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%) translateY(8px);
+    width: min(560px, calc(100% - 28px));
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--thought-hover-bg);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+    pointer-events: none;
+    z-index: 70;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  :root[data-theme="light"] .thought-preview {
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  }
+
+  .thought-preview.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .thought-preview[data-tone="teal"]  { border-color: var(--border-hover); }
+  .thought-preview[data-tone="amber"] { border-color: rgba(240, 184, 110, 0.42); }
+  .thought-preview[data-tone="blue"]  { border-color: rgba(147, 197, 253, 0.42); }
+  :root[data-theme="light"] .thought-preview[data-tone="amber"] { border-color: rgba(184, 107, 26, 0.36); }
+  :root[data-theme="light"] .thought-preview[data-tone="blue"]  { border-color: rgba(37, 99, 235, 0.34); }
+
+  .tp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+
+  .tp-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .tp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .thought-preview[data-tone="amber"] .tp-dot { background: var(--accent-2); }
+  .thought-preview[data-tone="blue"]  .tp-dot { background: var(--accent-3); }
+
+  .tp-title {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .tp-sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .tp-cta {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .thought-preview[data-tone="amber"] .tp-cta { color: var(--accent-2); }
+  .thought-preview[data-tone="blue"]  .tp-cta { color: var(--accent-3); }
+
+  .tp-desc {
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: var(--text-soft);
+    font-weight: 300;
+  }
+
   .brain-bar {
     display: flex;
     align-items: center;
@@ -889,46 +977,7 @@
       </div>
 
       <div class="projects-grid" id="projectsGrid">
-        <!-- Curated Project 1: Drone Lot Overlays -->
-        <article class="project-card" data-repo="drone_lot_overlays">
-          <div class="project-meta">
-            <div class="project-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 3 21 8 12 13 3 8 12 3"/>
-                <polyline points="3 13 12 18 21 13"/>
-                <polyline points="3 17.5 12 22 21 17.5"/>
-              </svg>
-            </div>
-            <span class="project-badge" id="droneBadge">v1.1 · Windows &amp; macOS</span>
-          </div>
-
-          <h3>Drone Lot Overlays</h3>
-          <p class="project-desc">
-            3D terrain-draped property boundaries and animated labels for 4K drone footage — in seconds, not hours. Combines DJI gimbal telemetry, EGM96 geoid lock, and USGS 3D elevation to batch-export straight-alpha ProRes 4444 overlays and synced XML timelines for DaVinci Resolve and Premiere Pro.
-          </p>
-
-          <ul class="tech-list" aria-label="Technologies used">
-            <li>Electron</li>
-            <li>React</li>
-            <li>Three.js</li>
-            <li>Python 3D</li>
-            <li>ProRes 4444</li>
-          </ul>
-
-          <div class="project-links">
-            <a class="btn btn-primary" href="https://github.com/savetheplatypi/Drone_Lot_Overlays" target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17L17 7M9 7h8v8"/>
-              </svg>
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/savetheplatypi/Drone_Lot_Overlays/releases/latest" target="_blank" rel="noopener noreferrer">
-              <span>Download Release</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Curated Project 2: VR BCI Meditation -->
+        <!-- Curated Project 1: VR BCI Meditation -->
         <article class="project-card bci" data-pinned="vr-bci-meditation">
           <div class="project-meta">
             <div class="project-icon" aria-hidden="true">
@@ -963,7 +1012,7 @@
           </div>
         </article>
 
-        <!-- Curated Project 3: Inner Compass (IFS Parts Mapper) -->
+        <!-- Curated Project 2: Inner Compass (IFS Parts Mapper) -->
         <article class="project-card web-blue" data-pinned="inner-compass">
           <div class="project-meta">
             <div class="project-icon" aria-hidden="true">
@@ -1001,7 +1050,7 @@
           </div>
         </article>
 
-        <!-- Curated Project 4: UCLA Mindful Player -->
+        <!-- Curated Project 3: UCLA Mindful Player -->
         <article class="project-card" data-pinned="ucla-mindful">
           <div class="project-meta">
             <div class="project-icon" aria-hidden="true">
@@ -1039,6 +1088,45 @@
             </a>
           </div>
         </article>
+
+        <!-- Curated Project 4: Drone Lot Overlays -->
+        <article class="project-card" data-repo="drone_lot_overlays">
+          <div class="project-meta">
+            <div class="project-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 3 21 8 12 13 3 8 12 3"/>
+                <polyline points="3 13 12 18 21 13"/>
+                <polyline points="3 17.5 12 22 21 17.5"/>
+              </svg>
+            </div>
+            <span class="project-badge" id="droneBadge">v1.1 · Windows &amp; macOS</span>
+          </div>
+
+          <h3>Drone Lot Overlays</h3>
+          <p class="project-desc">
+            3D terrain-draped property boundaries and animated labels for 4K drone footage — in seconds, not hours. Combines DJI gimbal telemetry, EGM96 geoid lock, and USGS 3D elevation to batch-export straight-alpha ProRes 4444 overlays and synced XML timelines for DaVinci Resolve and Premiere Pro.
+          </p>
+
+          <ul class="tech-list" aria-label="Technologies used">
+            <li>Electron</li>
+            <li>React</li>
+            <li>Three.js</li>
+            <li>Python 3D</li>
+            <li>ProRes 4444</li>
+          </ul>
+
+          <div class="project-links">
+            <a class="btn btn-primary" href="https://github.com/savetheplatypi/Drone_Lot_Overlays" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/savetheplatypi/Drone_Lot_Overlays/releases/latest" target="_blank" rel="noopener noreferrer">
+              <span>Download Release</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1056,9 +1144,20 @@
         <div class="brain-stage" id="brainStage" aria-label="Interactive 3D brain with orbiting guide links. Drag to rotate.">
           <canvas id="brainCanvas" aria-hidden="true"></canvas>
           <div class="thought-layer" id="thoughtLayer"></div>
+          <div class="thought-preview" id="thoughtPreview" data-tone="teal" aria-live="polite">
+            <div class="tp-head">
+              <span class="tp-title-wrap">
+                <span class="tp-dot" aria-hidden="true"></span>
+                <span class="tp-title" id="tpTitle"></span>
+                <span class="tp-sub" id="tpSub"></span>
+              </span>
+              <span class="tp-cta">Click pill to open →</span>
+            </div>
+            <p class="tp-desc" id="tpDesc"></p>
+          </div>
         </div>
         <div class="brain-bar">
-          <span class="brain-bar-hint">Drag to spin cortex · Hover a pill to pause · Click to open guide</span>
+          <span class="brain-bar-hint">Drag to spin cortex · Hover a pill to read &amp; pause · Click to open guide</span>
           <button class="brain-reset" id="brainReset" type="button">Reset view</button>
         </div>
       </div>
@@ -1545,17 +1644,83 @@
   var thoughtLayer = document.getElementById('thoughtLayer');
   var thoughtCountEl = document.getElementById('thoughtCount');
   var brainResetBtn = document.getElementById('brainReset');
+  var thoughtPreview = document.getElementById('thoughtPreview');
+  var tpTitle = document.getElementById('tpTitle');
+  var tpSub = document.getElementById('tpSub');
+  var tpDesc = document.getElementById('tpDesc');
 
   var THOUGHT_GUIDES = [
-    { href: 'Chan.html',                              label: 'Chan · Hua Tou',       sub: "Xuyun's Teaching",    tone: 'teal'  },
-    { href: 'Goenka.html',                            label: 'Goenka Vipassana',     sub: 'Reference Guide',     tone: 'teal'  },
-    { href: 'the-mind-illuminated.html',              label: 'The Mind Illuminated', sub: 'Meditation Stages',   tone: 'teal'  },
-    { href: 'mastering-core-teachings.html',          label: 'MCTB',                 sub: 'Core Teachings',      tone: 'teal'  },
-    { href: 'unified-mindfulness.html',               label: 'Unified Mindfulness',  sub: 'Practice System',     tone: 'teal'  },
-    { href: 'an-introduction-to-the-ifs-system.html', label: 'IFS System',           sub: 'Internal Family',     tone: 'amber' },
-    { href: 'Simulation_Theory.html',                 label: 'Simulation Theory',    sub: 'Reference Guide',     tone: 'blue'  },
-    { href: 'The%20Singularity.html',                 label: 'The Singularity',      sub: 'Reference Guide',     tone: 'blue'  }
+    {
+      href: 'Chan.html',
+      label: 'Chan · Hua Tou',
+      sub: "Xuyun's Teaching",
+      tone: 'teal',
+      desc: 'The “critical phrase” inquiry method of Chinese Chan, as taught and lived by Master Xuyun (Empty Cloud). Uses sustained Great Doubt and single-pointed questioning to cut beneath conceptual thought.'
+    },
+    {
+      href: 'Goenka.html',
+      label: 'Goenka Vipassana',
+      sub: 'Reference Guide',
+      tone: 'teal',
+      desc: 'S. N. Goenka’s non-sectarian presentation of Vipassana meditation taught in 10-day silent courses. Trains systematic body scanning and equanimity toward bodily sensations to see impermanence directly.'
+    },
+    {
+      href: 'the-mind-illuminated.html',
+      label: 'The Mind Illuminated',
+      sub: 'Meditation Stages',
+      tone: 'teal',
+      desc: 'Culadasa’s neuroscience-informed map of the meditative path across ten progressive stages. Balances attention and peripheral awareness to move from a scattered mind to effortless calm and insight.'
+    },
+    {
+      href: 'mastering-core-teachings.html',
+      label: 'MCTB',
+      sub: 'Core Teachings',
+      tone: 'teal',
+      desc: 'Daniel Ingram’s candid field guide to pragmatic dharma and the Theravada Progress of Insight. Demystifies concentration, jhāna, the Arising & Passing Away, Dark Night territory, and the Four Paths.'
+    },
+    {
+      href: 'unified-mindfulness.html',
+      label: 'Unified Mindfulness',
+      sub: 'Practice System',
+      tone: 'teal',
+      desc: 'Shinzen Young’s systematic, science-compatible framework for building concentration, sensory clarity, and equanimity. Breaks lived experience into See, Hear, and Feel across internal and external space.'
+    },
+    {
+      href: 'an-introduction-to-the-ifs-system.html',
+      label: 'IFS',
+      sub: 'Internal Family Systems',
+      tone: 'amber',
+      desc: 'Richard C. Schwartz’s model of the mind as a natural system of interacting sub-personalities. Explores Managers, Firefighters, and Exiles—and how to relate to them from compassionate Self leadership.'
+    },
+    {
+      href: 'Simulation_Theory.html',
+      label: 'Simulation Theory',
+      sub: 'Reference Guide',
+      tone: 'blue',
+      desc: 'A reference guide to the hypothesis that our universe could be a computer simulation. Walks through Nick Bostrom’s Trilemma, historical roots, digital physics, and the core arguments for and against.'
+    },
+    {
+      href: 'The%20Singularity.html',
+      label: 'The Singularity',
+      sub: 'Reference Guide',
+      tone: 'blue',
+      desc: 'The hypothesis that accelerating technology—especially machine intelligence—could cross a threshold beyond which human prediction breaks down. Covers intelligence explosions, takeoff speeds, and the debate.'
+    }
   ];
+
+  function updateThoughtPreview(idx) {
+    if (!thoughtPreview) return;
+    if (idx < 0 || !thoughtNodes[idx]) {
+      thoughtPreview.classList.remove('visible');
+      return;
+    }
+    var item = thoughtNodes[idx].item;
+    thoughtPreview.setAttribute('data-tone', item.tone || 'teal');
+    tpTitle.textContent = item.label;
+    tpSub.textContent = item.sub ? '· ' + item.sub : '';
+    tpDesc.textContent = item.desc || 'Interactive reference guide on savetheplatypi.github.io.';
+    thoughtPreview.classList.add('visible');
+  }
 
   var EXCLUDED_GUIDE_FILES = {
     'index.html': true,
@@ -1807,13 +1972,25 @@
       if (item.sub) el.querySelector('.t-sub').textContent = '· ' + item.sub;
 
       (function (idx, linkEl) {
-        linkEl.addEventListener('pointerenter', function () { hoveredThoughtIdx = idx; });
-        linkEl.addEventListener('pointerleave', function () {
-          if (hoveredThoughtIdx === idx) hoveredThoughtIdx = -1;
+        linkEl.addEventListener('pointerenter', function () {
+          hoveredThoughtIdx = idx;
+          updateThoughtPreview(idx);
         });
-        linkEl.addEventListener('focus', function () { hoveredThoughtIdx = idx; });
+        linkEl.addEventListener('pointerleave', function () {
+          if (hoveredThoughtIdx === idx) {
+            hoveredThoughtIdx = -1;
+            updateThoughtPreview(-1);
+          }
+        });
+        linkEl.addEventListener('focus', function () {
+          hoveredThoughtIdx = idx;
+          updateThoughtPreview(idx);
+        });
         linkEl.addEventListener('blur', function () {
-          if (hoveredThoughtIdx === idx) hoveredThoughtIdx = -1;
+          if (hoveredThoughtIdx === idx) {
+            hoveredThoughtIdx = -1;
+            updateThoughtPreview(-1);
+          }
         });
         linkEl.addEventListener('click', function (ev) {
           if (brainDrag.moved) {
@@ -1863,7 +2040,7 @@
           .replace(/\.html$/i, '')
           .replace(/[-_]+/g, ' ')
           .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-        extras.push({ href: encodeURI(f.name), label: label, sub: 'Guide', tone: 'blue' });
+        extras.push({ href: encodeURI(f.name), label: label, sub: 'Guide', tone: 'blue', desc: 'Interactive reference guide on savetheplatypi.github.io.' });
       }
       if (extras.length > 0) {
         rebuildThoughtNodes(THOUGHT_GUIDES.concat(extras));
@@ -1991,7 +2168,7 @@
     var pal = getPalette();
     var isLight = root.getAttribute('data-theme') === 'light';
     var cx = brainW * 0.5;
-    var cy = brainH * 0.52;
+    var cy = brainH * 0.47;
     var scale = Math.min(brainW * 0.31, brainH * 0.37, 175);
     var fov = 4.2;
 
